@@ -1,10 +1,13 @@
 # Fruit juice spectrophotometer
 
-A USB-powered transmission instrument for classifying fruit juice and estimating its juice fraction in water. A white LED illuminates a removable 10 mm cuvette and an AS7343 measures the transmitted light in multiple bands. An Arduino Uno reads the sensor, operates the LED and buttons, drives the OLED and sends measurements to a laptop for CSV logging.
+A USB-powered transmission instrument for classifying fruit juice and estimating its juice fraction in water. A white LED illuminates a removable 10 mm cuvette and an AS7343 measures transmitted light. The Arduino Nano 33 BLE Sense Rev2 uses 3.3 V power and logic; the PC dashboard controls acquisition, plots bands and logs CSV. The OLED shows a compact spectrum.
 
 ## Build status
 
-The BOM and draft wiring are ready. Hardware assembly, firmware integration and performance measurements are pending. The wiring assumes a 5 V Arduino Uno Rev3 and the Adafruit 326 STEMMA QT display revision.
+The Nano, external LED driver, AS7343 and OLED passed initial bench checks. The new PC-controlled firmware and dashboard are ready for integration testing. Calibration and juice prediction are pending.
+
+- [PC dashboard setup](dashboard/README.md)
+- [Arduino firmware](firmware/OpenJuice/OpenJuice.ino)
 
 - [Wiring and public parts list](docs/wiring.md)
 - [Build and evaluation plan](docs/build-plan.md)

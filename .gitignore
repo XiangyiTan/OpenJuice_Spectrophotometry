@@ -2,3 +2,6 @@
 /ST1_Spectrophotometer_PO_Request.xlsx
 /~$*.xlsx
 /ST1_Spectrophotometer_Starter.zip
+/build/
+__pycache__/
+/dashboard/*.csv

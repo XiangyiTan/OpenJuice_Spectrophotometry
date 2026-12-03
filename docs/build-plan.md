@@ -2,7 +2,7 @@
 
 ## While the parts are in transit
 
-- [ ] Confirm which Uno and USB data cable are available.
+- [x] Confirm the Nano 33 BLE Sense Rev2 and USB data cable.
 - [ ] Obtain a course cuvette and measure its outside width, depth and usable window height. Confirm caps, pipettes or graduated measuring equipment, and black filament availability.
 - [ ] Sketch the cuvette holder, LED seat, adjustable sensor slot, overlapping lid and dry electronics bay. Keep the emitter and receiver mounts adjustable for the pilot.
 - [ ] Arrange reference spectrophotometer access and confirm the sample volume and cuvettes it accepts.
@@ -11,8 +11,8 @@
 
 ## When the parts arrive
 
-1. Power the Uno from USB. Wire the AS7343 and level shifter first. Run SparkFun's basic example and record channel outputs. Then connect the OLED and verify the two modules together.
-2. Add both buttons and the transistor driver. Check the LED switches off during dark readings. Bring up the blank and measure states before adding any prediction model.
+1. Power the Nano from USB and use its 3.3 V rail for both I²C modules and the external LED circuit. The AS7343 and OLED responded to the I²C scanner.
+2. The transistor driver switches the LED from D6; the initial blink and four-channel spectral test succeeded. Upload the integrated firmware and use the PC dashboard for capture, live viewing and water blank calibration.
 3. Assemble a temporary dark fixture. With fixed gain and integration time, compare dark readings, water blanks and the darkest juice. Check for clipping and readings near the dark floor. Repeat water blanks over time and after removing and reinserting the cuvette. Adjust alignment or integration time before fixing the geometry.
 4. Freeze the optical geometry and acquisition settings. Print the final enclosure and run the same checks with the lid and spill tray installed. Keep photos and record changes against the wiring and CAD revisions.
 5. Collect the dilution dataset and benchmark matched samples on the lab instrument. Train simple models for juice type and concentration, then evaluate them on held-out preparations. Connect the calibrated predictions to the OLED and validate the full user workflow.
