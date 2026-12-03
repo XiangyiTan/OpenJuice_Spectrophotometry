@@ -15,12 +15,32 @@ except ImportError:
     list_ports = None
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from matplotlib.colors import LinearSegmentedColormap
+import numpy as np
 
 # Native AS7343 18-channel order, sorted by the optical peak wavelength.
 BANDS = [(405, "F1", 12), (425, "F2", 6), (450, "FZ", 0),
          (475, "F3", 7), (515, "F4", 8), (550, "F5", 15),
          (555, "FY", 1), (600, "FXL", 2), (640, "F6", 9),
          (690, "F7", 13), (745, "F8", 14), (855, "NIR", 3)]
+WAVELENGTH_LIMITS = (385, 880)
+# Approximate screen colours for human-visible wavelengths. NIR is neutral.
+VISIBLE_LIMITS = (380, 780)
+SPECTRAL_COLORS = LinearSegmentedColormap.from_list(
+    "visible_wavelength",
+    [((nm - 380) / 400, color) for nm, color in [
+        (380, "#481477"), (420, "#6531b4"), (460, "#2458e8"),
+        (490, "#00a9d4"), (510, "#19b85a"), (550, "#a3d830"),
+        (580, "#f1cf19"), (610, "#f08219"), (650, "#e12e30"),
+        (700, "#a91e22"), (780, "#541014"),
+    ]],
+)
+
+
+def wavelength_color(nm):
+    if VISIBLE_LIMITS[0] <= nm <= VISIBLE_LIMITS[1]:
+        return SPECTRAL_COLORS((nm - 380) / 400)
+    return "#747d8c"
 HEADER = ["timestamp_utc", "sample", "kind", "gain_code", "full_scale",
           "integration_ms", "blank_id"] + [
     f"{phase}_{i}" for phase in ("dark", "light") for i in range(18)
@@ -112,7 +132,9 @@ class Dashboard:
         body.columnconfigure(1, weight=1)
         body.rowconfigure(0, weight=1)
         self.fig = Figure(figsize=(7, 5), dpi=100, facecolor="#f7f9fb", layout="constrained")
-        self.ax = self.fig.add_subplot()
+        layout = self.fig.add_gridspec(2, 1, height_ratios=[24, 1], hspace=0.03)
+        self.ax = self.fig.add_subplot(layout[0])
+        self.color_ax = self.fig.add_subplot(layout[1], sharex=self.ax)
         self.canvas = FigureCanvasTkAgg(self.fig, master=body)
         self.canvas.get_tk_widget().grid(row=0, column=0, sticky="nsew")
         self.table = ttk.Treeview(body, columns=("nm", "dark", "on", "state"), show="headings", height=12)
@@ -307,12 +329,26 @@ class Dashboard:
 
     def draw(self):
         self.ax.clear()
-        self.ax.set_xlabel("Nominal wavelength (nm)")
+        self.color_ax.clear()
+        self.ax.tick_params(axis="x", labelbottom=False)
         self.ax.set_ylabel(self.mode.get())
-        self.ax.set_xlim(385, 880)
+        self.ax.set_xlim(*WAVELENGTH_LIMITS)
         self.ax.grid(alpha=0.2)
         self.ax.set_title("AS7343 spectral bands")
         self.ax.set_facecolor("white")
+        self.color_ax.imshow(
+            np.linspace(0, 1, 800)[None, :], aspect="auto",
+            extent=(380, 780, 0, 1), cmap=SPECTRAL_COLORS,
+            interpolation="bilinear", vmin=0, vmax=1,
+        )
+        self.color_ax.axvspan(780, WAVELENGTH_LIMITS[1], color="#747d8c")
+        self.color_ax.text(830, 0.5, "NIR", ha="center", va="center",
+                           color="white", fontsize=9, fontweight="bold")
+        self.color_ax.set_xlim(*WAVELENGTH_LIMITS)
+        self.color_ax.set_yticks([])
+        self.color_ax.set_xticks([400, 450, 500, 550, 600, 650, 700, 750, 800, 850])
+        self.color_ax.set_xlabel("Nominal wavelength (nm) — approximate visible colours")
+        self.color_ax.tick_params(axis="x", length=3, labelbottom=True)
         self.table.delete(*self.table.get_children())
         if self.frame:
             _, full, dark, light = self.frame
@@ -321,7 +357,12 @@ class Dashboard:
             mode = self.mode.get()
             if mode == "Raw counts":
                 for values, label, color in [(light, "LED on", "#007f86"), (dark, "LED off", "#78869a")]:
-                    self.ax.plot(x, [values[i] for i in ids], "o-", label=label, color=color)
+                    self.ax.plot(x, [values[i] for i in ids], "-",
+                                 marker="o" if label == "LED off" else None,
+                                 label=label, color=color)
+                self.ax.scatter(x, [light[i] for i in ids],
+                                c=[wavelength_color(nm) for nm in x],
+                                edgecolors="#263238", linewidths=0.6, s=40, zorder=3)
                 self.ax.axhline(full, color="#c94b45", ls="--", label="ADC ceiling")
                 self.ax.legend(loc="upper right")
                 self.ax.set_ylim(bottom=0)
@@ -334,7 +375,9 @@ class Dashboard:
                         v = v / b if b > 0 and v > 0 else math.nan
                         v = v * 100 if mode == "Transmittance (%)" else -math.log10(v) if v > 0 else math.nan
                     values.append(v)
-                self.ax.plot(x, values, "o-", color="#007f86")
+                self.ax.plot(x, values, "-", color="#007f86")
+                self.ax.scatter(x, values, c=[wavelength_color(nm) for nm in x],
+                                edgecolors="#263238", linewidths=0.6, s=40, zorder=3)
                 if mode != "Dark corrected" and not self.blank:
                     self.ax.text(0.5, 0.5, "Water blank required", transform=self.ax.transAxes, ha="center")
             for nm, _, i in BANDS:

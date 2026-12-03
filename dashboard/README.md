@@ -18,3 +18,5 @@ The CSV records all 18 raw dark and light registers, including repeated clear/fl
 - [AS7343 SMUX configuration note](https://look.ams-osram.com/m/5c3448d3b168fc42/original/AS7343-SMUX-Configuration-Filter-Channel-Mapping-by-Multiplexing.pdf)
 
 The calibration is an optical blank reference, not a trained juice classification or concentration model. Those require experimental dilution data and independent validation.
+
+The PC plot has an approximate visible-spectrum colour strip aligned to the wavelength axis, and coloured markers for the measured bands. The grey region beyond 780 nm indicates near-infrared, which human vision cannot see. The Adafruit 326 OLED is a monochrome 128 × 64 display, so its bar chart remains white.
