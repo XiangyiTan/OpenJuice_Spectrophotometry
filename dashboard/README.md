@@ -8,11 +8,15 @@
    python openjuice.py
    ```
 
-3. Select the COM port, connect, and choose New CSV. Capture one reading or start Live. Each capture switches off the OLED while it acquires a dark frame, switches the external lamp on for the illuminated frame, and switches it off again. The OLED then displays the relative 12-band bar spectrum and peak count.
+3. Select the COM port, connect, and choose New CSV. Select White (D6), Red (D9), Green (D10), Blue (D11), or Sequential RGB. Capture one reading or start Live. RGB mode measures red, green and blue individually in one capture; the PC overlays the three traces. Every source gets its own dark and illuminated readings, with all other lights off. The OLED displays status, source, gain, peak wavelength/count and a fixed-scale 12-band bar chart. It switches off during optical acquisition to minimise optical leakage.
 4. Start with 16x gain. Look for clipping (SAT) and low dark-corrected counts (LOW); adjust gain and apply it. Each gain change invalidates the blank. For today use Raw counts or Dark corrected.
-5. On calibration day, insert the capped water cuvette, close the enclosure, stop Live and select Set water blank. Then replace with the sample and Capture. Use Transmittance or Absorbance. Keep the optical geometry and gain constant. A fresh blank is required after reconnecting.
+5. On calibration day, insert the capped water cuvette, close the enclosure, stop Live and select Set water blank. This stores separate references for each selected source (all three in sequential RGB). Then replace with the sample and Capture. Use Transmittance or Absorbance. Keep the optical geometry and gain constant. A fresh blank is required after reconnecting, changing gain or starting a new CSV.
 
-The CSV records all 18 raw dark and light registers, including repeated clear/flicker channels, gain, integration time, full scale and blank reference ID. The chart uses only 12 wavelength-selective bands; points are linked as a guide and are not a continuous high-resolution spectrum. Nominal peaks and register order follow the AS7343 datasheet and SMUX configuration note. Raw output depends on source spectrum and channel responsivity. Saturated bands are marked and excluded from calibrated plots. Demo is synthetic and cannot write measurement CSV rows.
+The CSV records all 18 raw dark and light registers, including repeated clear/flicker channels, gain, integration time, full scale, illumination and blank reference ID. A shared capture ID groups sequential RGB rows. Use a new CSV with this firmware revision. The chart uses 12 wavelength-selective bands; lines are guides between discrete measurements. Raw output depends on source spectrum and channel responsivity. Saturated or very weak bands are excluded from calibrated plots. Demo is synthetic and cannot write measurement CSV rows.
+
+### RGB wiring
+
+Common anode to Nano 3.3 V; red, green and blue cathodes to D9, D10 and D11 through separate 400–470 ohm resistors (two 200 ohm resistors in series per channel also work). Only one source is active at a time. D6 retains the existing white LED transistor driver. RGB and white sources have distinct calibration references. Upload the updated firmware and restart the dashboard together (protocol v2).
 
 - [AS7343 datasheet](https://look.ams-osram.com/m/5f2d27fff9a874d2/original/AS7343-DS001046.pdf)
 - [AS7343 SMUX configuration note](https://look.ams-osram.com/m/5c3448d3b168fc42/original/AS7343-SMUX-Configuration-Filter-Channel-Mapping-by-Multiplexing.pdf)

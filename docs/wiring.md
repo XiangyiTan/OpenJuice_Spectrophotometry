@@ -18,6 +18,7 @@ Keep the display and other light sources outside the optical chamber. Provide a 
 | SCL | Nano A5/SCL → OLED and AS7343 yellow wires. |
 | Main LED driver | 3.3 V → 200 Ω → LED anode. LED cathode → 2N3904 collector. Emitter → GND. Nano D6 → 2.2 kΩ → base; 10 kΩ base to GND. |
 | Local bypass | Fit 100 nF and 10 µF across 3.3 V and GND near the driver; electrolytic positive to 3.3 V. |
+| RGB LED (common anode) | Common to 3.3 V; red cathode via 400–470 Ω to D9, green via its own resistor to D10, blue via its own resistor to D11. LOW turns the selected die on. Only one source is illuminated at once. |
 
 Use one breakout cable for each I²C module; the damaged OLED red wire is insulated and replaced by a separate jumper to VIN. All logic operates at 3.3 V. Keep the sensor board's white LED disabled and shield its power indicator. The purchased level shifter and buttons are unused in the current PC-controlled build. VUSB remains disconnected.
 
