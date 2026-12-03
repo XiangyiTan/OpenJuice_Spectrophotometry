@@ -11,6 +11,10 @@ constexpr uint8_t ADDRESS = 0x39;
 constexpr uint8_t ATIME = 9;
 constexpr uint16_t ASTEP = 999;
 constexpr uint32_t FULL_SCALE = 10000;
+// Each sensor sweep contains three 27.8 ms integration chains.
+constexpr unsigned long DARK_SETTLE_MS = 220;
+constexpr unsigned long LIGHT_INTERVAL_MS = 200;
+constexpr int LIGHT_READINGS = 4;  // 800 ms nominal light-on time
 constexpr uint8_t bands[] = {12, 6, 0, 7, 8, 15, 1, 2, 9, 13, 14, 3};
 SfeAS7343ArdI2C sensor;
 Adafruit_SSD1306 oled(128, 64, &Wire, -1);
@@ -129,11 +133,21 @@ void splash() {
   delay(850);
 }
 
-bool readFrame(char source, uint16_t *data) {
-  illuminate(source);
-  // Three 27.8 ms integration chains; allow several complete cycles.
-  delay(400);
+bool readFrame(uint16_t *data) {
   return sensor.readSpectraDataFromSensor() && sensor.getData(data, 18) == 18;
+}
+
+void sendFrame(const char *type, char source, const uint16_t *dark, const uint16_t *light) {
+  Serial.print(type);
+  Serial.print(",");
+  Serial.print(source);
+  Serial.print(",");
+  Serial.print(gain);
+  Serial.print(",");
+  Serial.print(FULL_SCALE);
+  for (int i = 0; i < 18; i++) { Serial.print(","); Serial.print(dark[i]); }
+  for (int i = 0; i < 18; i++) { Serial.print(","); Serial.print(light[i]); }
+  Serial.println();
 }
 
 void spectrum(const uint16_t *dark, const uint16_t *light, char source, bool blank) {
@@ -179,27 +193,27 @@ void capture(char source, bool blank) {
     return;
   }
   uint16_t dark[18], light[18];
-  message(blank ? "Water blank" : "Measuring...", sourceName(source));
-  delay(120);
-  // Blank the OLED during acquisition to reduce optical leakage.
-  if (oledReady) oled.ssd1306_command(SSD1306_DISPLAYOFF);
-  bool success = readFrame('-', dark) && readFrame(source, light);
+  // Keep the last completed OLED frame visible and unchanged during both
+  // dark and illuminated acquisition. Shield the OLED from the optical path.
   allLightsOff();
-  if (oledReady) oled.ssd1306_command(SSD1306_DISPLAYON);
+  delay(DARK_SETTLE_MS);
+  bool success = readFrame(dark);
+  if (success) {
+    illuminate(source);
+    for (int i = 0; i < LIGHT_READINGS && success; ++i) {
+      delay(LIGHT_INTERVAL_MS);
+      success = readFrame(light);
+      if (success && liveMode && !blank && i < LIGHT_READINGS - 1)
+        sendFrame("PREVIEW", source, dark, light);
+    }
+  }
+  allLightsOff();
   if (!success) {
     Serial.println("ERR,Sensor read failed");
     message("Read failed", "Check sensor wiring");
     return;
   }
-  Serial.print("DATA,");
-  Serial.print(source);
-  Serial.print(",");
-  Serial.print(gain);
-  Serial.print(",");
-  Serial.print(FULL_SCALE);
-  for (int i = 0; i < 18; i++) { Serial.print(","); Serial.print(dark[i]); }
-  for (int i = 0; i < 18; i++) { Serial.print(","); Serial.print(light[i]); }
-  Serial.println();
+  sendFrame("DATA", source, dark, light);
   spectrum(dark, light, source, blank);
 }
 

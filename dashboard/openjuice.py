@@ -53,7 +53,7 @@ HEADER = ["timestamp_utc", "capture_id", "sample", "kind", "illumination", "gain
 
 def parse_frame(line):
     parts = line.split(",")
-    if len(parts) != 40 or parts[0] != "DATA" or parts[1] not in SOURCE_NAMES:
+    if len(parts) != 40 or parts[0] not in ("DATA", "PREVIEW") or parts[1] not in SOURCE_NAMES:
         raise ValueError("Unexpected frame")
     numbers = list(map(int, parts[2:]))
     gain, full = numbers[:2]
@@ -85,6 +85,7 @@ class Dashboard:
         self.stop_requested = False
         self.blanks = {}
         self.frames = {}
+        self.preview = {}
         self.queue = []
         self.batch = {}
         self.capture_id = ""
@@ -208,6 +209,7 @@ class Dashboard:
         self.demo = False
         self.blanks.clear()
         self.frames.clear()
+        self.preview.clear()
         self.queue.clear()
         self.batch.clear()
         self.connected = False
@@ -260,6 +262,7 @@ class Dashboard:
         self.stop_live()
         self.blanks.clear()
         self.frames.clear()
+        self.preview.clear()
         self.draw()
         if self.demo:
             return
@@ -300,6 +303,7 @@ class Dashboard:
         self.capture_kind = kind
         self.queue = list(SOURCES[self.illumination.get()])
         self.batch = {}
+        self.preview.clear()
         self.next_source()
 
     def next_source(self):
@@ -347,6 +351,15 @@ class Dashboard:
                     self.buffer = bytearray(remainder)
                     line = raw.decode("ascii", errors="replace").strip()
                     kind = self.pending
+                    if line.startswith("PREVIEW,") and kind == "sample":
+                        try:
+                            source, frame = parse_frame(line)
+                            if source == self.expected_source and self.live:
+                                self.preview[source] = frame
+                                self.draw()
+                        except ValueError:
+                            # The final DATA frame remains authoritative.
+                            pass
                     if line.startswith("DATA,") and kind in ("sample", "blank"):
                         self.pending = None
                         try:
@@ -359,11 +372,13 @@ class Dashboard:
                             self.live = False
                             self.queue.clear()
                             self.batch.clear()
+                            self.preview.clear()
                     elif line.startswith("ERR,"):
                         self.pending = None
                         self.live = False
                         self.queue.clear()
                         self.batch.clear()
+                        self.preview.clear()
                         self.status.set(line)
                     elif line.startswith("OPENJUICE,") or line == "OK":
                         self.pending = None
@@ -389,6 +404,7 @@ class Dashboard:
 
     def accept(self, source, frame, kind):
         self.batch[source] = frame
+        self.preview.pop(source, None)
         gain, full, dark, light = frame
         stamp = datetime.now(timezone.utc).isoformat()
         self.gain.set(f"{2**(gain-1)}x")
@@ -402,6 +418,13 @@ class Dashboard:
                                *dark, *light])
             self.file.flush()
         if self.queue:
+            # Update immediately; during live acquisition, retain the latest
+            # completed trace for other colours until their turn comes.
+            if not self.live:
+                self.frames = dict(self.batch)
+            else:
+                self.frames[source] = frame
+            self.draw()
             self.next_source()
             return
         self.frames = dict(self.batch)
@@ -423,7 +446,12 @@ class Dashboard:
         self.ax.set_ylabel(self.mode.get())
         self.ax.set_xlim(*WAVELENGTH_LIMITS)
         self.ax.grid(alpha=0.2)
-        self.ax.set_title("AS7343 spectral bands")
+        title = "AS7343 spectral bands"
+        if self.live:
+            title = "Live preview — latest trace per light (sequential)"
+        elif self.queue or self.pending in ("sample", "blank"):
+            title = "Acquiring spectrum"
+        self.ax.set_title(title)
         self.ax.set_facecolor("white")
         self.color_ax.imshow(
             np.linspace(0, 1, 800)[None, :], aspect="auto",
@@ -440,10 +468,13 @@ class Dashboard:
         self.color_ax.tick_params(axis="x", length=3, labelbottom=True)
         self.table.delete(*self.table.get_children())
         mode = self.mode.get()
+        displayed = dict(self.frames)
+        if self.live:
+            displayed.update(self.preview)
         for source in SOURCES[self.illumination.get()]:
-            if source not in self.frames:
+            if source not in displayed:
                 continue
-            frame = self.frames[source]
+            frame = displayed[source]
             _, full, dark, light = frame
             x = [nm for nm, _, _ in BANDS]
             ids = [i for _, _, i in BANDS]
@@ -474,7 +505,7 @@ class Dashboard:
                 flag = "SAT" if max(light[i], dark[i]) >= full * 0.98 else "LOW" if light[i] - dark[i] < 10 else "OK"
                 self.table.insert("", "end", values=(name, nm, dark[i], light[i], flag))
         selected = SOURCES[self.illumination.get()]
-        if self.frames and mode == "Raw counts":
+        if displayed and mode == "Raw counts":
             self.ax.axhline(10000, color="#c94b45", ls="--", label="ADC ceiling")
         if self.ax.lines:
             self.ax.legend(loc="upper right")
