@@ -22,11 +22,11 @@ The following nine sections follow the documentation requirements of the Princip
 
 ## 1. Bill of materials
 
-The design uses an Arduino Nano 33 BLE Sense Rev2, SparkFun AS7343 breakout, a monochrome OLED, LEDs, passive components and a printed enclosure. It runs entirely from USB at 3.3 V; no external power supply or level shifter is required.
+The essential components are an Arduino Nano 33 BLE Sense Rev2, a SparkFun AS7343 breakout, an LED illumination circuit and a light-shielding printed enclosure. The OLED is optional; the desktop dashboard provides all controls. The instrument operates from USB at 3.3 V without a level shifter or external power supply.
 
-The original purchased-parts estimate was £44.80 including VAT, before local fabrication costs. The detailed list distinguishes fitted, spare, unused and existing-stock items.
+The build BOM lists quantities for one instrument, required and optional parts, component values, supplier links and indicative unit costs. Opaque black PLA is recommended for the enclosure.
 
-→ [Costed BOM, part numbers and suppliers](docs/bom.md)
+→ [Build BOM, part numbers and suppliers](docs/bom.md)
 
 ## 2. 3D design files, drawings and tools
 

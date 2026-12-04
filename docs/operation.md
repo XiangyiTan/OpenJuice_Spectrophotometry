@@ -3,7 +3,7 @@
 This guide assumes an assembled and checked instrument. For first use or a new measurement session, follow the [calibration protocol](calibration.md).
 
 1. Place OpenJuice on a level, dry bench. Plug its USB data cable into the computer.
-2. [Start the dashboard](../dashboard/README.md), select the device's COM port and press Connect. The OLED should show a status screen.
+2. [Start the dashboard](../dashboard/README.md), select the device's COM port and press Connect. If fitted, the OLED should show a status screen.
 3. Press New CSV and choose a filename. Select White or Sequential RGB according to the installed LED. Do not change gain after calibration.
 4. Fill the clean cuvette with water outside the enclosure, cap it, wipe the optical faces and insert it using its orientation mark. Close the cover.
 5. Stop Live if running, enter a unique reference ID and press Set water blank. Wait for completion. Select Transmittance or Absorbance.
