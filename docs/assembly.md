@@ -1,0 +1,16 @@
+# Assembly
+
+Tools: 3D printer with opaque PLA, slicer, callipers, screwdriver, breadboard, wire, DMM, soldering iron and heat-shrink for lead repairs, USB data cable.
+
+![Enclosure assembly layout](../cad/enclosure_layout.png)
+
+1. Print the parts from the [print pack](../cad/enclosure_print_pack.zip). Test the cuvette fit and screw pilot coupons before a reprint. Remove burrs and check free insertion and cap seating.
+2. Disconnect USB. Wire the breadboard following [wiring](wiring.md), insulate the repaired OLED lead, verify 3.3 V and I²C addresses.
+3. Fasten the optics module to the base using four countersunk screws. Fit the AS7343 on its standoffs, facing the cuvette, with the funnel seated evenly. Avoid obstructing the optical aperture.
+4. Put the LED in the matching cartridge, seat its flange and secure leads. The source and detector should face each other through the sample.
+5. Fit the breadboard in its guides and check USB access.
+6. Fasten the OLED behind the lid window. Route wires away from the cuvette and close the lid. Use the [screw schedule](../cad/PLA_assembly.md).
+7. Power on. Verify LED switching, OLED, PC connection and repeatable dark readings under varying room lighting.
+8. Fill and cap the cuvette outside the case, wipe dry, insert it and close the cover. Keep liquid away from electronics; the printed base is not verified leakproof. Disconnect USB if a spill occurs.
+
+Actual photographs to add: wired open enclosure, optical alignment close-up, completed instrument. Record fasteners, print settings and fitted resistor values.

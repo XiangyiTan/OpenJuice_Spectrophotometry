@@ -35,6 +35,23 @@ flowchart TD
 
 ## Public parts list
 
+### Driver connection diagram
+
+```mermaid
+flowchart TD
+    V["3.3 V"] --> R["200 ohm"]
+    R --> W["White LED anode"]
+    W --> Q["2N3904 collector / emitter"]
+    Q --> G["GND"]
+    D["Nano D6"] --> RB["2.2 kohm"]
+    RB --> B["Transistor base"]
+    B --> Q
+    B --> PD["10 kohm"]
+    PD --> G
+```
+
+For the RGB source, common anode goes to 3.3 V and each cathode has its own resistor to D9, D10 or D11. The common ground connects the Nano, both I²C modules and white driver. The 100 nF and 10 µF capacitors are parallel across 3.3 V and GND. Only one source is enabled per acquisition. See the [costed BOM](bom.md) for parts used and unused.
+
 This list reflects the bench design and excludes purchasing paperwork. Check component markings before assembly.
 
 | Qty | Description | Manufacturer part |
