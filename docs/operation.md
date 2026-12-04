@@ -1,19 +1,28 @@
-# Operating and calibration procedure
+# Quick-start: measuring a sample
 
-1. Connect USB and start the [dashboard](../dashboard/README.md). Close Serial Monitor, select COM port and Connect.
-2. Select the fitted White or Sequential RGB cartridge. Individual R/G/B modes are available for diagnostics.
-3. Select New CSV and enter a sample ID from the [sample manifest](../data/sample_manifest.csv).
-4. Start at 16× gain, inspect raw counts, then apply a suitable gain using the water blank and darkest expected sample. Avoid saturation and channels near the dark floor. Lock gain, geometry and fill height for a session.
-5. With a clean water-filled cuvette and the cap seated, stop Live and select Set water blank. RGB records separate references for each colour. Repeat blank captures to assess stability.
-6. Replace water with juice at the same fill and orientation. Capture; inspect raw, dark-corrected, transmittance or absorbance readings. Enter a new sample ID before the next preparation. Record periodic blanks to quantify drift.
+This guide assumes an assembled and checked instrument. For first use or a new measurement session, follow the [calibration protocol](calibration.md).
 
-```
-T_i = (sample_on_i - sample_dark_i) / (blank_on_i - blank_dark_i)
-A_i = -log10(T_i)
-```
+1. Place OpenJuice on a level, dry bench. Plug its USB data cable into the computer.
+2. [Start the dashboard](../dashboard/README.md), select the device's COM port and press Connect. The OLED should show a status screen.
+3. Press New CSV and choose a filename. Select White or Sequential RGB according to the installed LED. Do not change gain after calibration.
+4. Fill the clean cuvette with water outside the enclosure, cap it, wipe the optical faces and insert it using its orientation mark. Close the cover.
+5. Stop Live if running, enter a unique reference ID and press Set water blank. Wait for completion. Select Transmittance or Absorbance.
+6. Remove the cuvette, replace the water with the sample (or use a matched clean cuvette), fill to the same height, cap, wipe and insert in the same orientation.
+7. Enter the sample identifier and press Capture. Wait until the scan finishes. In RGB mode all three colours are measured automatically; do not open the lid mid-scan.
+8. Check the chart for unexpected missing bands, SAT or LOW warnings. See [troubleshooting](troubleshooting.md) before repeating a failed scan.
+9. Repeat for subsequent samples, with a new ID per preparation. Follow the periodic water checks in the calibration protocol. Live is useful for observation; use Capture for controlled measurements.
+10. Stop acquisition, retain the CSV and sample manifest, close the application, disconnect USB and remove the cuvette. Clean and dry the cuvette outside the instrument.
 
-The result is apparent band absorbance. Filters have finite bandwidth and cloudy samples scatter light. The dashboard flags values near full scale and rejects corrected signals below ten counts in calibrated plots. Determine a defensible detection threshold experimentally. Reblank after reconnecting, changing gain, starting a new CSV or changing optical configuration.
+## Understanding the screen
 
-CSV rows store UTC timestamp, capture ID, sample ID, kind, illumination code, gain, full scale, integration time, blank ID, 18 dark and 18 illuminated counts. Three RGB rows share a capture ID. Intermediate previews are visual only. Retain CSV and manifest together and record firmware commit, cartridge, settings and geometry.
+| Display | Meaning |
+| --- | --- |
+| Raw counts | Detector readings before background subtraction |
+| Dark corrected | Detector signal after subtraction |
+| Transmittance | Fraction of water-reference light transmitted |
+| Absorbance | Negative logarithm of transmittance |
+| SAT / LOW | Signal clipped / too weak for reliable calibrated values |
 
-The current output is a spectrum; prediction of juice type and fraction requires real labelled calibration data and held-out validation.
+The OLED retains the last completed frame while a new scan is acquired. The PC chart joins discrete sensor bands as a visual guide. The current firmware does not identify a juice or report a validated concentration.
+
+**Liquid precautions:** never pour into the enclosure, force a cuvette into the holder or operate wet electronics. Disconnect USB immediately if liquid enters the enclosure; dry and inspect before reconnecting.

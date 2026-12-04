@@ -10,9 +10,9 @@ Deadline: **Wednesday 16 December 2026 at 16:00 UK time**. Submit technical repo
 | Costed BOM | Draft | Actual invoice, print and screw costs, budget check |
 | CAD and assembly | Source and print pack, instructions | Print settings and physical assembly photos |
 | Wiring diagram | Pin-level guide | Verify as-built; physical wiring photo |
-| Calibration and operation | Procedure drafted | Execute and record real calibration |
+| Calibration and operation | Separate calibration and user guides drafted | Execute and record real calibration |
 | Troubleshooting | Draft guide | Confirm relevant failures experimentally |
-| Licensing | Proposed | Confirm MIT software and CERN-OHL-P-2.0 hardware licences; add licence texts and upstream notices |
+| Licensing | Proposed | Full proposed texts and attribution included; confirm and activate licence notices |
 
 ### Remaining experimental work
 

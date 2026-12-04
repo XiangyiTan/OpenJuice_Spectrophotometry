@@ -29,3 +29,19 @@ Estimated £44.80 including VAT and zero delivery, leaving £30.20 before additi
 | Cuvette, water, juice | Course supplies | Excluded under brief |
 
 Reconcile actual total including local materials and failed prints. Keep purchased but unused items visible in expenditure.
+
+## Order references
+
+The original purchased parts were priced through DigiKey UK. Search the exact manufacturer part number if a product link changes. Prices above are historical estimates, not current quotations.
+
+| Manufacturer part | Supplier catalogue |
+| --- | --- |
+| SEN-23220 | [DigiKey](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/SEN-23220/26769973) |
+| 17912 | [DigiKey](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) |
+| BOB-12009 | [DigiKey](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/BOB-12009/5673795) |
+| C503B-WAN-CBBDB152 | [DigiKey](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) |
+| 326 | [DigiKey](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/326/5353680) |
+| B3F-4055 | [DigiKey](https://www.digikey.co.uk/en/products/detail/omron-electronics-inc-emc-div/B3F-4055/31799) |
+| 2N3904BU | [DigiKey](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) |
+
+For a replication build, omit the unused level shifter and tactile switches. Specify a common-anode RGB LED that fits the chosen insert and operate each die with its own resistor at 3.3 V; the original stock LED has no verified part number. Confirm colour mapping using single-channel capture. The final as-built record must include its dimensions, resistor values and actual procurement costs.

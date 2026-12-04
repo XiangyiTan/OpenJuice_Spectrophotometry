@@ -33,9 +33,8 @@ flowchart TD
     CUV --> SENSOR
 ```
 
-## Public parts list
+## White LED driver
 
-### Driver connection diagram
 
 ```mermaid
 flowchart TD
@@ -52,21 +51,40 @@ flowchart TD
 
 For the RGB source, common anode goes to 3.3 V and each cathode has its own resistor to D9, D10 or D11. The common ground connects the Nano, both I²C modules and white driver. The 100 nF and 10 µF capacitors are parallel across 3.3 V and GND. Only one source is enabled per acquisition. See the [costed BOM](bom.md) for parts used and unused.
 
-This list reflects the bench design and excludes purchasing paperwork. Check component markings before assembly.
 
-| Qty | Description | Manufacturer part |
-| ---: | --- | --- |
-| 1 | Spectral sensor breakout | SparkFun SEN-23220 |
-| 2 | Qwiic-to-breadboard cables | SparkFun 17912 |
-| 1 | Bidirectional level shifter | SparkFun BOB-12009 |
-| 2 | White LED, one fitted and one spare | Cree C503B-WAN-CBBDB152 |
-| 1 | 128 × 64 OLED, STEMMA QT revision | Adafruit 326 |
-| 3 | Normally open tactile switches, two fitted and one spare | B3F-4055 |
-| 2 | NPN transistor, one fitted and one spare | onsemi 2N3904BU |
+## RGB and power diagram
 
-The build also uses a Nano 33 BLE Sense Rev2 and USB data cable, breadboard, jumper wires, 200 Ω, 2.2 kΩ and 10 kΩ resistors, 100 nF and 10 µF capacitors, solder, heat-shrink, opaque filament and capped 10 mm cuvettes.
+```mermaid
+flowchart TD
+    V["Nano 3V3"] --> A["RGB common anode"]
+    A --> R["Red cathode"]
+    A --> G["Green cathode"]
+    A --> B["Blue cathode"]
+    R --> RR["400–470 Ω"]
+    G --> RG["400–470 Ω"]
+    B --> RB["400–470 Ω"]
+    RR --> D9["D9"]
+    RG --> D10["D10"]
+    RB --> D11["D11"]
+```
 
-- [Nano 33 BLE Sense Rev2 manual](https://docs.arduino.cc/tutorials/nano-33-ble-sense-rev2/cheat-sheet/)
-- [SparkFun AS7343 board and jumper details](https://docs.sparkfun.com/SparkFun_Spectral_Sensor_Breakout_AS7343_Qwiic/hardware_overview/)
-- [OLED wiring and power](https://learn.adafruit.com/monochrome-oled-breakouts?view=all)
-- [2N3904 package pinout](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf)
+## Shared I²C nets
+
+| Nano pin | AS7343 cable | OLED |
+| --- | --- | --- |
+| 3V3 | Red | VIN pin via separate jumper |
+| GND | Black | Black |
+| A4 / SDA | Blue | Blue |
+| A5 / SCL | Yellow | Yellow |
+
+Check connector labels rather than relying on colours if using a different cable. Insulate the damaged red OLED lead. Connect 100 nF and 10 µF capacitors across 3V3/GND; the electrolytic positive terminal goes to 3V3.
+
+## Power-on checks
+
+1. With USB disconnected, inspect for shorts, reversed electrolytic, missing ground and resistor placement. Verify the 2N3904BU package pinout against its datasheet (do not infer pin function from its appearance).
+2. Connect USB with external modules disconnected; measure 3V3 relative to GND. Expect approximately 3.3 V.
+3. Disconnect USB, add the sensor and OLED, reconnect and scan I²C: expect 0x39 and 0x3C/0x3D.
+4. Disconnect USB, add LED drivers, reconnect and use individual capture modes to verify white, red, green and blue. Avoid enabling multiple emitters.
+5. If any check fails, disconnect power and follow the [troubleshooting guide](troubleshooting.md).
+
+See [BOM](bom.md) and [2N3904 datasheet](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf). The fitted RGB resistor values and physical RGB LED identification must be recorded during final assembly.

@@ -24,3 +24,12 @@ The white and RGB inserts share an optical axis. The receiver funnel seats again
 ![Optical path section](enclosure_path_section.png)
 
 ![Sensor mounting detail](enclosure_sensor_detail.png)
+
+## Required tools and fabrication
+
+- OpenSCAD (for editable models), slicer and FDM printer; opaque PLA.
+- Callipers, deburring tool, screwdriver compatible with the fasteners, DMM, breadboard and wire cutters; soldering iron and heat-shrink if repairing leads.
+
+Extract the ZIP, inspect the STLs in the slicer in millimetres, and print the fit/pilot coupons first. Measure the real cuvette and fasteners against the [dimension and screw schedule](PLA_assembly.md). Use opaque material and initially consider 0.2 mm layers, three walls and 20% infill; these are suggested starting settings, not recorded as-built parameters. Follow the printer's PLA settings and inspect light transmission through the printed walls. For modifications open the relevant SCAD file in OpenSCAD, select the appropriate part using its part parameter, render and export STL. Keep the optical axis consistent between parts.
+
+Record printer, material, slicer version, layer height, wall count, infill, print orientation, actual dimensions and subsequent modifications. The physical print exists; final fit and these records are pending. Continue with [assembly](../docs/assembly.md).
