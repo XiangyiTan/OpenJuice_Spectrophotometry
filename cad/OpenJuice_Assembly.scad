@@ -97,7 +97,7 @@ translate([optic_x,optic_y,floor_t]) rotate([0,0,optics_rotated?180:0]) displace
         sensor_board(pcb_x);
         for(y=[-9.8,6.8]) color("Ivory") translate([pcb_x-3,y,beam-3]) cube([3,3,6]);
         if(show_fasteners) for(y=[-10.16,10.16],z=[-10.16,10.16])
-            displaced([11,0,0]) translate([pcb_x+1.6,y,beam+z]) rotate([0,90,0]) screw(2.5,6);
+            displaced([11,0,0]) translate([pcb_x+1.6,y,beam+z]) rotate([0,90,0]) screw(2.5,5);
     }
     // Keep the lens pair centred across the 15 mm inlet height.
     // Equal rear planes let both flanges clear the wall of the optical holder.

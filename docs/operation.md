@@ -1,8 +1,10 @@
 # Quick guide for the operator
 
-**Use only on a water-checked instrument.** Blackcurrant, orange and pineapple are supported from 10 to 100% stock by volume. A result of 30% means 30 mL of stock per 100 mL of final mixture. If the instrument waits indefinitely, remove the cell, check the cover and ask the technician to check water again. Never pour liquid into the holder.
+<img src="photos/blackcurrant.jpeg" width="520" alt="White light illuminating blackcurrant juice with the small cover removed">
 
-> **Photo 4 pending** — Capped cell showing the fill line and orientation mark beside the holder. Suggested file `docs/photos/04-operation.jpg`.
+*The cover was removed to show white light passing through the blackcurrant sample. Replace it before taking any measurement. Discard readings made with the cover off.*
+
+**Before starting**, use the computer configured in A5. Never pour liquid into the enclosure. A 30% result means 30 mL of stock per 100 mL of final mixture.
 
 1. Put the instrument on a dry, level bench. Plug it into the computer and open OpenJuice. Check **Connect**. Start **New CSV**, keep the settings supplied by the engineer and stop **Live**.
 2. Fill the clear cell to its line with the supplied pure water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.

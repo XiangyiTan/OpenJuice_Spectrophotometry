@@ -1,29 +1,65 @@
 # Calibration and analysis
 
-### Optical reference
+Start with a connected instrument and a clean **4.5 mL rectangular cuvette**. Capacity describes the cell, not the volume required for every reading. The original model and optical path are unconfirmed. For replication, select a nominal 10 mm optical path, verify it on the packaging and use the same cell type throughout.
 
-These are commissioning instructions and provisional checks. The archived study does not establish that every check was performed on every occasion.
+### 1. Fix the settings
 
-1. Mark a non-optical face of a clean cuvette for orientation. The aperture extends to 25 + 15/2 = 32.5 mm above the seat. Mark a fill line above this height, allowing clearance to fit the cuvette cap. Fill to the line outside the instrument with distilled or deionised water. Remove bubbles, cap and dry the exterior. Insert fully with the transparent faces across the beam and replace the opaque cover.
-2. With **Live** stopped and the fixed preset in A5 applied, select **New CSV**. Enter a **Sample ID** such as `water-start`. The program assigns `blank_id` automatically. Set **Water scans** to 5 or more and select **Set water blank**. Each source has a separate LEDs-off reading. The reference for each channel is the mean of its illuminated water counts minus their respective dark counts. Each repeat has a separate capture ID. Samples reference this set by `blank_id`.
-3. For each source and band, divide the dark-corrected sample signal by its corresponding reference to obtain transmittance $T$. Apparent absorbance is $-\log_{10} T$. Retain values of $T>1$ for diagnosis. The study scorer rejects any non-zero dark register, negative count or count ≥19,600 (98% of 20,000) in the final dark/light pairs. It requires at least 10 corrected counts for both sample and reference in 14 core channels. The nominal wavelengths in nm are B (450, 475), G (450, 475, 515, 550, 555), R (555, 600, 640) and W (515, 555, 600, 640).
-4. In a commissioning file, **Capture** five further water scans without moving the cell. Repeat after reinsertion. Check source by source for mean $T$ between 0.95 and 1.05 and coefficient of variation $100s/\bar T$ below 5%, with $s$ the sample standard deviation. Aim for retained water counts below 90% of full scale. Record failures and investigate using Table A3. A weak channel cannot be repaired by substituting zero absorbance.
-5. Reblank after changing settings or illumination, disturbing the optics, reconnecting or opening another CSV. Check water at least every ten sample captures and at the end. Investigate drift over 5% and flag the affected interval. Preserve the complete raw record. Keep control captures separate from the juice-only prediction input, retaining the linked blank rows in each input copy.
+Stop **Live** and **Auto detect**. Choose **Sequential RGBW** → **RGB 8x / W 1x** → **55.6 ms** → **Apply**. Select **New CSV** and choose a fresh file. For commissioning use a separate file from the juice measurements.
 
-**Worked check.** If five corrected water readings average 1,000 counts and the corrected sample gives 500 counts, T = 0.500 and A = 0.301. A zero signal has no finite absorbance. Preserve the raw file and investigate the light path.
+### 2. Record the water blank
 
-### Juice calibration and prediction
+1. Mark one non-optical side so the cell always faces the same way. Mark a fill line above **32.5 mm from the seat** to cover the full 15 mm bore centred at 25 mm.
+2. Fill with distilled or deionised water away from the enclosure. Remove bubbles, fit the cap and wipe the optical windows dry.
+3. Seat the cell fully with the clear faces across the beam. Fit the opaque cover.
+4. Enter `water-start` under **Sample ID**, set **Water scans** to at least **5** and press **Set water blank**. Wait for the series to finish. Each scan has its own `capture_id`. The software assigns the shared `blank_id`.
 
-Water sets the optical baseline. To check transfer to another build, use known juice fractions prepared by volume. For example, dilute 3.00 mL of stock to 10.00 mL final volume for nominal 30% v/v. Record product, batch, volumes, preparation ID, date, blank and exposure. Check blackcurrant, orange and pineapple at 10% intervals from 10 to 100% v/v, with undiluted stock at 100%. Mix consistently and control time to settling. Keep repeats of the same preparation together and reserve independent preparations and days for assessment. Recalibrate if changing stock or optics shifts the controls. This is a replication procedure, independent of the historical measurements.
+### 3. Check the blank before accepting samples
 
-The dashboard's **Auto detect** loads `analysis/model_v1/model.json`. The study uses a separate offline model. First [unpack the study inputs](reproduce.md) in a fresh copy. To reproduce the historical folds, exclusions and first/last capture rules, run the first two commands below in a working copy. The third command applies the all-days refit to an example recording. Substitute the path of a compatible raw CSV to score another recording. Load only trusted local model files.
+Leave the water cell in place. Change **Sample ID** to `water-fixed` and press **Capture** five times, waiting for each scan to finish. Remove and reinsert the cell in the same orientation. Repeat five captures as `water-reseated`. Use these independent readings to test the blank.
+
+| Check | Acceptance guide | If it fails |
+|---|---|---|
+| Mean water transmittance per band in each set | 0.95–1.05 | Check orientation, fill height and fingerprints. Reblank. |
+| Variation within each five-scan set | 100 × sample standard deviation of T / mean T below 5% | Check for movement, bubbles and loose LEDs. |
+| Water signal | Aim below 18,000 counts (90% of full scale) | Check gain and alignment. A changed exposure requires recalibration. |
+| Final dark and light registers | Study requires zero dark counts and all counts in 0–19,599 | Inspect shielding and clipping. Keep the original file. |
+| Corrected water and sample signals | At least 10 counts in each core channel | Inspect illumination. Flag a persistently opaque sample. |
+
+The first three rows are commissioning targets. The last two describe the study software checks. The 14 core channels, in nm, are **B** 450, 475 · **G** 450, 475, 515, 550, 555 · **R** 555, 600, 640 · **W** 515, 555, 600, 640.
+
+For each source and band, subtract the paired dark count from the illuminated count. Divide the corrected sample by the mean corrected water signal to get transmittance **T**. Apparent absorbance is **−log₁₀(T)**. For example, 500 corrected counts against 1,000 for water gives T = 0.500 and absorbance = 0.301. Retain T above 1 for diagnosis. A zero signal has no finite absorbance.
+
+### 4. Prepare and measure known dilutions
+
+<img src="photos/samples.jpeg" width="460" alt="Rack of rectangular cuvettes arranged by dilution and juice on 12 December">
+
+*Sample rack used on 12 December 2026. The offline study covers blackcurrant, orange and pineapple. Use the recorded sample IDs to identify the analysed series.*
+
+1. Prepare 10–100% stock by volume in ten percentage point steps. For 30%, dilute 3.00 mL of stock to **10.00 mL final volume** in a separate vessel. Transfer only enough to reach the cuvette fill line. Use undiluted stock for 100%.
+2. Record the product, batch, volumes, preparation ID and date. Mix consistently and keep the delay before reading constant. Reserve independent preparations and days for testing.
+3. Open a new measurement CSV and **repeat step 2** to put the matching blank in that file. Check a known dilution before measuring unknowns.
+4. Enter a unique **Sample ID**, insert the clean, dry, filled cell and replace the light cover. Select **Capture** for one scan or **Repeat 10** for ten. Leave the cell still until completion.
+5. Check water every ten sample captures and at the end. If T drifts by more than 5% from unity, flag the interval, investigate and reblank before repeating affected samples. Reblank after changing settings, disturbing optics, reconnecting or opening a new file.
+6. Preserve the original CSV. For prediction, make a copy with juice captures and their linked blank rows. Exclude water checks and other control samples from that copy. Keep repeated scans from one preparation together.
+
+### 5. Compare against a reference instrument
+
+<img src="photos/reference.jpeg" width="460" alt="Evolution 220 and computer showing reference spectra alongside the cuvette rack">
+
+*Laboratory reference setup. The Evolution 220 recorded spectra for comparison with OpenJuice.*
+
+For a repeat comparison, blank the reference instrument with the same water and match sample IDs, optical path, orientation and time after mixing. Save the exported spectra. Compare absorbance at the nominal sensor wavelengths and record any mismatch in bandwidth or geometry. Cloudy samples can scatter light differently into the two detectors. The [study archive](../study-inputs.zip) includes the three reference exports.
+
+### 6. Choose the prediction workflow
+
+**Immediate result.** Use [Auto detect](operation.md) with `analysis/model_v1/model.json`. Automatic results go into a separate history.
+
+**Offline study.** Follow the [replay guide](reproduce.md) in a clean copy to verify the archive, train and check the model. Then score your raw measurement copy from the project root, replacing the example filename as needed.
 
 ```powershell
-.\.venv\Scripts\python.exe -m analysis.juice_study.run
-.\.venv\Scripts\python.exe -m analysis.juice_study.verify
 .\.venv\Scripts\python.exe -m analysis.juice_study.predict openjuice_data/blackcurrent-1212.csv
 ```
 
-In `analysis/juice_study/results/`, inspect `audit.csv` and `day_nested/predictions.csv`. The inference command reads `all_days.joblib`, fitted on all 138 groups. It pools by sample ID and blank, checks the raw pairs, aggregates spectral features by their medians and returns the estimated class, bounded fraction in percent and nearest nominal level. A malformed scan or a near-water group can stop the file. Use a unique label per preparation. As a software check, the example should return 20 rows. For `blackcurrent20a` the recorded refit predicts blackcurrant, 21.293% v/v, rounded level 20%. This checks numerical reproduction only. The 10–100% range and three named juices define its intended scope.
+Check the predicted type, estimated percentage and nearest level. The example should give 20 rows including blackcurrant at 21.293% for `blackcurrent20a`. The all-days refit already saw this example. Use `day_nested/predictions.csv` for held-out performance. Stop and inspect the raw pairs if the scorer reports a malformed scan or near-water group.
 
 [Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

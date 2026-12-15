@@ -4,11 +4,10 @@ OpenJuice measures the light transmitted through a removable cuvette under red, 
 
 **[Operate a prepared instrument](docs/operation.md) · [Build and calibrate](docs/manual.md) · [Reproduce the results without hardware](docs/reproduce.md)**
 
-![Closed enclosure, CAD rendering](cad/enclosure_closed.png)
-
-*Figure 1. Closed enclosure with removable light cover. This is a CAD rendering.*
-
-> **Photo 1 pending** — assembled instrument beside the capped cuvette, with the display and USB connection visible. Suggested file `docs/photos/01-instrument.jpg`.
+<table>
+<tr><td width="54%"><img src="docs/photos/assembly.png" alt="Annotated assembly with fasteners, optical path, breadboard and display"></td><td width="46%"><img src="docs/photos/instrument.jpeg" alt="Assembled OpenJuice showing Scan 1/3 on its OLED"></td></tr>
+<tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343.</td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
+</table>
 
 ## What the prototype measured
 

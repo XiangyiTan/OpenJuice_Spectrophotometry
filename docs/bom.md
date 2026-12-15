@@ -1,38 +1,35 @@
-# Bill of materials
+# Bill of materials and expenditure
 
-Fit **both sources** for sequential RGBW. See the [cost reconciliation and unpriced items](manual.md#a1-materials-and-expenditure). Add opaque PLA, a rigid insulating LED restraint, header pins if needed, insulation and light shielding to the parts below.
+**One instrument with OLED.** Count the parts fitted to one device. The table excludes spare parts, unused purchases and optional test pieces. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate estimate for filament.
 
-| Component | Part number / specification | Qty | Requirement | Supplier / documentation | Unit cost (GBP, ex VAT) |
-| --- | --- | ---: | --- | --- | ---: |
-| Microcontroller | Arduino Nano 33 BLE Sense Rev2 | 1 | Essential | [Arduino documentation](https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/) | Varies |
-| Multispectral sensor | SparkFun AS7343, SEN-23220 | 1 | Essential | [DigiKey](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/SEN-23220/26769973) | £16.53 |
-| RGB LED | Four-pin common-anode RGB LED, nominal Ø10 mm | 1 | Required for RGBW | Electronics supplier / equivalent | Varies |
-| White LED | Cree C503B-WAN-CBBDB152, Ø5 mm | 1 | Required for RGBW | [DigiKey](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | £0.24 |
-| NPN transistor | onsemi 2N3904BU | 1 | Required for white LED | [DigiKey](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) | £0.21 |
-| Resistor | 200 Ω, ¼ W | 1 | Required for white LED | Generic | Varies |
-| Resistor | 2.2 kΩ, ¼ W | 1 | Required for white LED | Generic | Varies |
-| Resistor | 10 kΩ, ¼ W | 1 | Required for white LED | Generic | Varies |
-| Resistor | 400–470 Ω, ¼ W | 3 | Required for RGB LED | Generic | Varies |
-| Ceramic capacitor | 100 nF, ≥6.3 V | 1 | Essential | Generic | Varies |
-| Electrolytic capacitor | 10 µF, ≥6.3 V | 1 | Essential | Generic | Varies |
-| Breadboard | Nominal 83 × 55 mm; check enclosure fit | 1 | Essential for breadboard build | Generic | Varies |
-| Jumper wires | Breadboard-compatible, assortment | As needed | Essential | Generic | Varies |
-| USB data cable | USB to Micro-B, suitable for Nano | 1 | Essential | Generic | Varies |
-| OLED display | Adafruit 326, 128 × 64 monochrome | 1 | Optional | [DigiKey](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/326/5353680) | £12.88 |
-| I²C breakout cable | SparkFun 17912, Qwiic to breadboard | 1 per module if used | Optional wiring convenience | [DigiKey](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) | £1.45 |
-| Cuvette with cap | Transparent, nominal 10 mm optical path; body fits 14.8 mm pocket | 1 or more | Essential | Laboratory supplier | Varies |
-| Thermoplastic thread-forming screws | 3 × 10 mm pan head | 4 | Essential | Generic | Varies |
-| Thermoplastic thread-forming screws | 3 × 8 mm, 90° countersunk | 4 | Essential | Generic | Varies |
-| Thermoplastic thread-forming screws | 2.5 × 6 mm pan head | 4 | Essential | Generic | Varies |
-| Thermoplastic thread-forming screws | 2 × 5 mm pan head | 4 | Required for OLED | Generic | Varies |
+| Component and supplier | Qty | Unit | Amount |
+|---|---:|---:|---:|
+| [SparkFun SEN-23220 AS7343 breakout](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/SEN-23220/26769973) | 1 | £16.53 | £16.53 |
+| [Adafruit 326 SSD1306 OLED, 128 × 64](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/326/5353680) | 1 | £12.88 | £12.88 |
+| [Cree C503B-WAN-CBBDB152 white LED, Ø5 mm](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | 1 | £0.24 | £0.24 |
+| [onsemi 2N3904BU NPN, TO-92](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) for white LED | 1 | £0.21 | £0.21 |
+| **Priced electronics** | | | **£29.86** |
+| Black PLA, four parts at solid volume | 0.1937 kg | £26.99/kg | £5.23 |
+| **Estimated subtotal** | | | **£35.09** |
 
-Prices are indicative historical DigiKey UK unit prices (November 2026), excluding VAT and delivery. Generic parts and fabrication costs depend on the supplier. The list excludes duplicate spares and non-functional purchases.
+This leaves **£39.91** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £37.99.
 
-## Build notes
+### Other items needed
 
-- **Illumination:** use the RGB LED with three independent current-limiting resistors and the white LED with its transistor driver. For the RGB branches, 400 Ω can also be made from two 200 Ω resistors in series per branch. The original RGB LED is unmarked; verify the common-anode configuration and colour mapping before use. Different LED spectra require a new optical calibration.
-- **Connections:** the sensor and optional OLED operate on the same 3.3 V I²C bus. Qwiic cables are not mandatory if equivalent connections are made through the labelled breakout pads or suitable connectors. No level shifter, tactile switch or external power supply is required. A push button could be added as an optional future control, but is not supported by the present firmware.
-- **Enclosure:** print the parts in [the CAD pack](../cad/README.md), preferably with opaque black PLA to minimise ambient light and internal reflections. Use the same optical geometry and verify dark leakage before calibration. Cover the unused display aperture if omitting the OLED. See the [fastener schedule](../cad/PLA_assembly.md) for head sizes and pilot dimensions.
-- **Measurement materials:** clean cuvettes, water and juice samples are needed for calibration and measurements. Follow the [calibration guide](calibration.md) for sample preparation and handling.
+| Item | Quantity and source |
+|---|---|
+| RGB LED, Ø10 mm, four leads, common anode | 1 obtained from existing stock, no purchase cost. Manufacturer unknown. |
+| ¼ W resistors | 1 each of 200 Ω, 2.2 kΩ and 10 kΩ, plus 3 × 400–470 Ω, one per colour. Generic electronics stock. |
+| Supply capacitors | 1 × 100 nF ceramic and 1 × 10 µF electrolytic, both ≥6.3 V. Generic stock. |
+| Connections | 1 half-size 83 × 55 mm breadboard, DuPont jumpers, insulating tape, headers if needed and 1 Micro-B USB data cable. Check local stores prices. |
+| Self-tapping screws for plastic | 4 each of M2.5 × 5, M3 × 8 countersunk, M2 × 5 and M3 × 10 mm. See [joint schedule](../cad/PLA_assembly.md). |
+| Existing controller | 1 Arduino Nano 33 BLE Sense Rev2, exempt under section 7.1 |
+| Laboratory supplies | Rectangular 4.5 mL cuvette with cover, pure water and stocks of blackcurrant, orange and pineapple. Cuvettes and test samples are exempt. |
 
-Continue with [assembly](assembly.md) and [wiring](wiring.md).
+For a replacement, [NTE Electronics NTE30158](https://datasheet.lcsc.com/datasheet/pdf/f47720ec44a5883460e0e3e49fbd32f8.pdf) is a 10 mm diffused common-anode RGB LED with four pins. Verify the pin order, fit and output at the project drive settings. Repeat water and known-dilution checks before transferring any calibration. Obtain new parts through an approved supplier.
+
+### Estimating print cost
+
+The base, lid, optics and cap enclose 96.691, 33.634, 20.460 and 5.427 cm³ respectively, calculated from the closed STL meshes. At [1.24 g/cm³](https://www.filamentive.com/wp-content/uploads/2025/04/rPLA-TDS.pdf), 156.212 cm³ of solid PLA weighs about **194 g**. At [£26.99 per kg](https://www.filamentive.com/product/pla-black-3d-printer-filament/?attribute_weight=1KG), that gives **£5.23**. This is a solid-material estimate. Infill reduces the part mass, while supports, purge and failed prints add consumption. For a specific print, multiply total slicer grams by the local price per kg and divide by 1,000.
+
+[Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

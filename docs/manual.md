@@ -4,46 +4,55 @@
 
 Download the complete repository at the revision cited in the report. Extract it to a new writable folder. All commands start in the folder containing `dashboard` and `firmware`. Keep the original archive intact. See the [operator card](operation.md) or [offline replay](reproduce.md) for a shorter route.
 
-Both LED packages must illuminate the same cuvette without moving between exposures. The display is optional. The CAD gives a starting position for the emitters. The [build record](submission-checklist.md) lists dimensions and costs awaiting confirmation.
+Both LED packages must illuminate the same cuvette without moving between exposures. The display is optional. The CAD gives a starting position for the emitters. See the [build record](submission-checklist.md) for confirmed settings and remaining checks.
+
+
+<table>
+<tr><td width="54%"><img src="photos/assembly.png" alt="Annotated assembly with fasteners, optical path, breadboard and display"></td><td width="46%"><img src="photos/instrument.jpeg" alt="Assembled OpenJuice showing Scan 1/3 on its OLED"></td></tr>
+<tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343.</td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
+</table>
 
 ## A1. Materials and expenditure
 
-Table A1 reconciles the November 2026 DigiKey UK prices in `docs/bom.md` and the project purchase request. Confirm supplier approval before ordering. A dash means the price is missing. Generic lines require local quotations or stores charges. The last three rows are excluded under section 7.1 of the brief.
+**One instrument with OLED.** Count the parts fitted to one device. The table excludes spare parts, unused purchases and optional test pieces. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate estimate for filament.
 
-**Table A1. Parts for one instrument with display. Prices in GBP exclude VAT and delivery.**
+| Component and supplier | Qty | Unit | Amount |
+|---|---:|---:|---:|
+| [SparkFun SEN-23220 AS7343 breakout](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/SEN-23220/26769973) | 1 | £16.53 | £16.53 |
+| [Adafruit 326 SSD1306 OLED, 128 × 64](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/326/5353680) | 1 | £12.88 | £12.88 |
+| [Cree C503B-WAN-CBBDB152 white LED, Ø5 mm](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | 1 | £0.24 | £0.24 |
+| [onsemi 2N3904BU NPN, TO-92](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) for white LED | 1 | £0.21 | £0.21 |
+| **Priced electronics** | | | **£29.86** |
+| Black PLA, four parts at solid volume | 0.1937 kg | £26.99/kg | £5.23 |
+| **Estimated subtotal** | | | **£35.09** |
 
-| Item and manufacturer number or specification | Supplier or source | Qty | Unit (£) | Line (£) |
-|---|---|---:|---:|---:|
-| SparkFun AS7343 Qwiic breakout SEN-23220 | DigiKey UK | 1 | 16.53 | 16.53 |
-| SparkFun Qwiic to breadboard cable 17912 | DigiKey UK | 2 | 1.45 | 2.90 |
-| Cree white LED C503B-WAN-CBBDB152, Ø5 mm | DigiKey UK | 1 | 0.24 | 0.24 |
-| Adafruit 326 SSD1306 OLED, 128 × 64 pixels | DigiKey UK | 1 | 12.88 | 12.88 |
-| onsemi 2N3904BU NPN, TO-92 | DigiKey UK | 1 | 0.21 | 0.21 |
-| **Priced components fitted by design** | | | | **32.76** |
-| Four-lead common-anode RGB LED, Ø10 mm, original unmarked | Unrecorded | 1 | — | — |
-| ¼ W resistors, 200 Ω, 2.2 kΩ, 10 kΩ | Generic | 1 each | — | — |
-| ¼ W resistors, 400–470 Ω per colour | Generic | 3 | — | — |
-| 100 nF ceramic and 10 µF electrolytic, both ≥6.3 V | Generic | 1 each | — | — |
-| Solderless breadboard, 83 × 55 mm | Generic | 1 | — | — |
-| Jumpers, header pins if needed, insulation and LED restraint | Generic | 1 set | — | — |
-| USB data cable with Micro-B device plug | Generic | 1 | — | — |
-| Opaque black PLA for four parts and test pieces | Local print stock | 1 build | — | — |
-| Thread-forming screws for plastics, sizes in Table A2 | Generic | 16 | — | — |
-| Arduino Nano 33 BLE Sense Rev2 | Existing board | 1 | Exempt | Exempt |
-| Clear capped cuvette, nominal 10 mm optical path | Laboratory | ≥1 | Exempt | Exempt |
-| Water and juice stocks | Test materials | As needed | Exempt | Exempt |
+This leaves **£39.91** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £37.99.
 
-The full £37.33 request also allowed £2.95 for a BOB-12009 converter, £1.17 for three B3F-4055 switches and £0.45 for a spare LED and transistor. The build omits the converter and switches. The £75 cap leaves £37.67 against the full request, before any applicable charges and unpriced lines. Final expenditure and approval are unverified.
+### Other items needed
 
-Use the [supplier links](bom.md) and record the mass of all prints including supports and failures. Multiply grams by the stores price per kilogram and divide by 1,000. Add the charge and remaining expenses to the request total, counting each purchase once. Compare the final total with £75.
+| Item | Quantity and source |
+|---|---|
+| RGB LED, Ø10 mm, four leads, common anode | 1 obtained from existing stock, no purchase cost. Manufacturer unknown. |
+| ¼ W resistors | 1 each of 200 Ω, 2.2 kΩ and 10 kΩ, plus 3 × 400–470 Ω, one per colour. Generic electronics stock. |
+| Supply capacitors | 1 × 100 nF ceramic and 1 × 10 µF electrolytic, both ≥6.3 V. Generic stock. |
+| Connections | 1 half-size 83 × 55 mm breadboard, DuPont jumpers, insulating tape, headers if needed and 1 Micro-B USB data cable. Check local stores prices. |
+| Self-tapping screws for plastic | 4 each of M2.5 × 5, M3 × 8 countersunk, M2 × 5 and M3 × 10 mm. See [joint schedule](../cad/PLA_assembly.md). |
+| Existing controller | 1 Arduino Nano 33 BLE Sense Rev2, exempt under section 7.1 |
+| Laboratory supplies | Rectangular 4.5 mL cuvette with cover, pure water and stocks of blackcurrant, orange and pineapple. Cuvettes and test samples are exempt. |
+
+For a replacement, [NTE Electronics NTE30158](https://datasheet.lcsc.com/datasheet/pdf/f47720ec44a5883460e0e3e49fbd32f8.pdf) is a 10 mm diffused common-anode RGB LED with four pins. Verify the pin order, fit and output at the project drive settings. Repeat water and known-dilution checks before transferring any calibration. Obtain new parts through an approved supplier.
+
+### Estimating print cost
+
+The base, lid, optics and cap enclose 96.691, 33.634, 20.460 and 5.427 cm³ respectively, calculated from the closed STL meshes. At [1.24 g/cm³](https://www.filamentive.com/wp-content/uploads/2025/04/rPLA-TDS.pdf), 156.212 cm³ of solid PLA weighs about **194 g**. At [£26.99 per kg](https://www.filamentive.com/product/pla-black-3d-printer-filament/?attribute_weight=1KG), that gives **£5.23**. This is a solid-material estimate. Infill reduces the part mass, while supports, purge and failed prints add consumption. For a specific print, multiply total slicer grams by the local price per kg and divide by 1,000.
 
 ## A2. Drawings, print files and tools
 
 Extract the [print pack](../cad/print-rgbw.zip) into an empty folder and preserve its directory structure.
 
-![Exploded CAD view of cap, lid, display, optics, circuit and base](../cad/OpenJuice_Exploded.png)
+![Exploded CAD view of cap, lid, display, optics, circuit and base](../docs/photos/assembly.png)
 
-**Figure 1.** Exploded assembly. Use Table A2 for sensor screw length.
+**Figure 1.** Annotated assembly. Green arrows show where parts fit. Orange lines indicate connections. Use A4 for the electrical pin assignments.
 
 Open `cad/OpenJuice_Assembly.scad` in OpenSCAD. Set `explosion` to 0 for the assembled view or 1 to separate the parts. The printable design is `cad/enclosure.scad` with `cad/optical_holder.scad` alongside. Select `part`, render and export STL after changes. See the [layout](../cad/enclosure_layout.png) and [PLA schedule](../cad/PLA_assembly.md).
 
@@ -53,13 +62,23 @@ Open `cad/OpenJuice_Assembly.scad` in OpenSCAD. Set `explosion` to 0 for the ass
 
 Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a clean pipette or volumetric glassware and lint-free wipes available.
 
+### Printer and plate layout
+
+The prototype used a **Bambu Lab P2S, 0.4 mm nozzle and default slicer settings**. Choose opaque black PLA to limit light leakage and internal reflections. Opaque black PLA+ or PETG are alternatives to test with the matching material profile. Check fit and dark readings again after a material change.
+
+The largest footprint is 103 × 123 mm, small enough for many desktop FDM printers. Auto-arrange the four parts on the P2S plate at full scale. For an A1 mini, start with the base and cap on one plate and the lid and optics on a second. Check [build area](https://www.print3dd.com/wp-content/uploads/2025/12/Brochure_Bambu-Lab_2025_compressed.pdf), brim and clearance in the slicer. Use an extra plate if needed. Scaling the parts would change the screw and cuvette fits.
+
+### Print and check
+
 1. Slice in millimetres at 100% scale. First print `pilot_test.stl` and `cuvette_fit.stl` from `cad/enclosure_parts`. Check the 14.8 mm square pocket with the actual cuvette. It must seat fully and withdraw without force. Check screws in the test piece. Increase `pilot_ratio` from 0.88 if the plastic splits or reduce it if the threads slip. Retest after any adjustment.
 2. Print `base.stl`, `lid.stl`, `optics.stl` and `cap.stl` from that directory. Place the base floor, lid exterior and optical feet flat on the bed. Clear the bore and blind holes of support material. Inspect for light leaks and record print settings and material mass.
 3. Reserve `rgb_insert.stl` and `white_insert.stl` for separate single-source trials. Each occupies the same inlet. The dual-source drawing specifies estimated positions but supplies no dedicated twin fixture.
 
 ## A3. Mechanical assembly
 
-> **Photo 2 pending** — LED restraint and sensor alignment with a millimetre scale. Suggested file `docs/photos/02-assembly.jpg`.
+<img src="../docs/photos/interior.jpeg" alt="Open enclosure with half-size breadboard, optical block and taped leads to the lid" width="650">
+
+**Inside the prototype.** The lid and OLED lead are on the left. The Nano is on the half-size breadboard in the centre. The optical module on the right holds the AS7343 at one end and the LEDs at the other. Insulating tape secures the DuPont leads and shields the rear of the emitters to reduce stray light.
 
 Leave USB disconnected. Use the joints in Table A2. Tighten by hand until each part just seats. Avoid loading the OLED glass.
 
@@ -67,22 +86,24 @@ Leave USB disconnected. Use the joints in Table A2. Tighten by hand until each p
 
 | Joint | Qty | Screw diameter × length | Head and direction | Pilot diameter × depth |
 |---|---:|---|---|---|
-| Sensor | 4 | 2.5 × 6 | Pan, from rear of board | 2.20 × 9 |
-| Optics | 4 | 3 × 8 | 90° countersunk, head ≤6.4 wide, from below | 2.64 × 7 |
-| Display | 4 | 2 × 5 | Pan, from inside lid | 1.76 × 4.6 |
-| Lid | 4 | 3 × 10 | Pan, from above | 2.64 × 10 |
+| Sensor | 4 | M2.5 × 5 | Pan, from rear of board | 2.20 × 9 |
+| Optics | 4 | M3 × 8 | 90° countersunk, head ≤6.4 wide, from below | 2.64 × 7 |
+| Display | 4 | M2 × 5 | Pan, from inside lid | 1.76 × 4.6 |
+| Lid | 4 | M3 × 10 | Pan, from above | 2.64 × 10 |
 
-Figure 1 labels the sensor screws 2.5 × 5 mm. Table A2 follows the assembly CAD and PLA schedule. A 1.6 mm board leaves 4.4 mm engagement with the 6 mm screw and 3.4 mm with the illustrated screw. Verify the fitted length before tightening.
+The M labels follow the drawing and give nominal diameters. Use self-tapping screws directly in the PLA pilots. A 5 mm screw through a 1.6 mm sensor board gives about 3.4 mm engagement. This design suits infrequent opening. For frequent servicing, redesign the bosses and holes to the chosen heat-set insert dimensions and use matching machine screws.
 
 1. Face the AS7343 towards the cuvette. Keep its Qwiic sockets either side of the receiver. Seat the board flush on all four posts and the tunnel rim. Connect the cable and shield the power indicator without covering the detector.
 2. Orient the 103 × 123 mm base with USB at left and the breadboard nearest you. Fit the sensor towards USB and the inlet at right. Seat the countersunk heads flush. Check that the pocket centre lies 43 mm from the left and 25 mm from the rear edge.
-3. For a repeatable starting geometry, restrain the LEDs externally with an insulating clamp. Aim both into the inlet parallel to the bore. The assembly model puts the RGB centre 3.25 mm below the axis and white 5.75 mm above, with both flange bases 11 mm from the inlet face. Record the actual offsets, immobilise the leads and block ambient light around the pair. These settings require verification with water and a known dilution.
-4. Seat the board in its guides with the Nano USB socket facing the 18 × 12 mm opening. Fit the display behind the lid window or blank the window with opaque material. Complete A4 and the initial checks in A5 before closing.
+3. Secure both LED bodies at the inlet. Insulate exposed leads separately, then tape over the backs without obstructing either lens. Aim both into the inlet parallel to the bore. The assembly model puts the RGB centre 3.25 mm below the axis and white 5.75 mm above, with both flange bases 11 mm from the inlet face. Record the actual offsets, immobilise the leads and block ambient light around the pair. These settings require verification with water and a known dilution.
+4. Seat the half-size breadboard in its guides with the Nano USB socket facing the 18 × 12 mm opening. Test the USB plug with the Nano at the board edge. Secure the DuPont bundles with insulating tape and leave slack for lifting the lid. Fit the display behind the lid window or blank the window with opaque material. Complete A4 and the initial checks in A5 before closing.
 5. Keep wires clear of the optical path, screws and pocket. Fit the lid and check the 19.8 mm locating lip of the small opaque cover in the 20.6 mm opening. Check that insertion leaves the cuvette upright and the cover seated.
+
+**Board compatibility.** The guides accept an 83 × 55 mm breadboard. A full-size breadboard will not fit. An Uno may fit the available space with a different mounting arrangement. Check socket position, lid clearance, logic voltage, pin assignments and firmware support before substituting another board. The documented configuration uses the Nano.
 
 ## A4. Electrical assembly
 
-> **Photo 3 pending** — Unpowered breadboard showing the rail links, transistor and each series resistor. Suggested file `docs/photos/03-wiring.jpg`.
+See the [open enclosure photograph](photos/interior.jpeg) for cable routing. Use the diagram below for continuity checks before applying power.
 
 Wire Figure A2 with power disconnected. Check the [Nano pinout](https://docs.arduino.cc/resources/pinouts/ABX00069-full-pinout.pdf), [SparkFun breakout](https://docs.sparkfun.com/SparkFun_Spectral_Sensor_Breakout_AS7343_Qwiic/hardware_overview/) and [2N3904 package drawing](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf) against the actual parts.
 
@@ -96,6 +117,14 @@ Wire Figure A2 with power disconnected. Check the [Nano pinout](https://docs.ard
 
 ## A5. Firmware, software and verification
 
+### What you need
+
+- **For daily operation** use a computer with a graphical desktop, a free USB data port, serial access and a writable folder for CSV files. The Nano runs the uploaded sketch. The PC runs acquisition and prediction. The OLED is optional.
+- **For setup** use Arduino IDE, a USB data cable and the complete project folder. Install Python 3.12.4 with Tk, pip and venv. The [pinned requirements](../requirements-study.txt) include pySerial for USB communication, Matplotlib and NumPy for display and processing, and pandas, SciPy, scikit-learn and joblib for analysis.
+- **For offline verification** use the [study archive and replay guide](../docs/reproduce.md). This route needs no instrument.
+
+### Upload and connect
+
 1. Install Arduino IDE and Arduino Mbed OS Nano Boards 4.6.0. Install SparkFun AS7343 1.0.0, SparkFun Toolkit 1.2.1, Adafruit GFX 2.0.0 and Adafruit SSD1306 2.5.18 with their dependencies. These are the recorded bench versions.
 2. Connect the Nano by USB. Check the rail is approximately 3.3 V. Select **Arduino Nano 33 BLE Sense Rev2** and its port. Upload `firmware/OpenJuice/OpenJuice.ino` and close Serial Monitor. The current sketch and dashboard use protocol 5 for OLED feedback. Use the paired [firmware](../firmware/OpenJuice/OpenJuice.ino) and [dashboard](../dashboard/openjuice.py).
 3. Install Python 3.12.4 with Tk. Run these PowerShell commands from the project root. Close the Tk test window before launching the dashboard.
@@ -107,40 +136,82 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe dashboard/openjuice.py
 ```
 
-4. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Check the OLED connection message if fitted. Use a test CSV and the individual illumination settings to check that each source lights alone. Close the enclosure. Select **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Check a capture under stable and changing room light. Investigate dark counts before blanking.
-5. Confirm that each complete manual RGBW capture has one `capture_id`, four DARK and four final DATA rows plus intermediate PREVIEW rows. Each row contains 18 registers, exposure, light state and timing. Use the raw CSV for analysis. The companion `.scans.csv` summarises sample scans. **Demo** is synthetic.
+### Check the first recording
+
+1. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Check the OLED connection message if fitted. Use a test CSV and the individual illumination settings to check that each source lights alone. Close the enclosure. Select **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Check a capture under stable and changing room light. Investigate dark counts before blanking.
+2. Confirm that each complete manual RGBW capture has one `capture_id`, four DARK and four final DATA rows plus intermediate PREVIEW rows. Each row contains 18 registers, exposure, light state and timing. Use the raw CSV for analysis. The companion `.scans.csv` summarises sample scans. **Demo** is synthetic.
 
 ## A6. Calibration and analysis
 
-### Optical reference
+Start with a connected instrument and a clean **4.5 mL rectangular cuvette**. Capacity describes the cell, not the volume required for every reading. The original model and optical path are unconfirmed. For replication, select a nominal 10 mm optical path, verify it on the packaging and use the same cell type throughout.
 
-These are commissioning instructions and provisional checks. The archived study does not establish that every check was performed on every occasion.
+### 1. Fix the settings
 
-1. Mark a non-optical face of a clean cuvette for orientation. The aperture extends to 25 + 15/2 = 32.5 mm above the seat. Mark a fill line above this height, allowing clearance to fit the cuvette cap. Fill to the line outside the instrument with distilled or deionised water. Remove bubbles, cap and dry the exterior. Insert fully with the transparent faces across the beam and replace the opaque cover.
-2. With **Live** stopped and the fixed preset in A5 applied, select **New CSV**. Enter a **Sample ID** such as `water-start`. The program assigns `blank_id` automatically. Set **Water scans** to 5 or more and select **Set water blank**. Each source has a separate LEDs-off reading. The reference for each channel is the mean of its illuminated water counts minus their respective dark counts. Each repeat has a separate capture ID. Samples reference this set by `blank_id`.
-3. For each source and band, divide the dark-corrected sample signal by its corresponding reference to obtain transmittance $T$. Apparent absorbance is $-\log_{10} T$. Retain values of $T>1$ for diagnosis. The study scorer rejects any non-zero dark register, negative count or count ≥19,600 (98% of 20,000) in the final dark/light pairs. It requires at least 10 corrected counts for both sample and reference in 14 core channels. The nominal wavelengths in nm are B (450, 475), G (450, 475, 515, 550, 555), R (555, 600, 640) and W (515, 555, 600, 640).
-4. In a commissioning file, **Capture** five further water scans without moving the cell. Repeat after reinsertion. Check source by source for mean $T$ between 0.95 and 1.05 and coefficient of variation $100s/\bar T$ below 5%, with $s$ the sample standard deviation. Aim for retained water counts below 90% of full scale. Record failures and investigate using Table A3. A weak channel cannot be repaired by substituting zero absorbance.
-5. Reblank after changing settings or illumination, disturbing the optics, reconnecting or opening another CSV. Check water at least every ten sample captures and at the end. Investigate drift over 5% and flag the affected interval. Preserve the complete raw record. Keep control captures separate from the juice-only prediction input, retaining the linked blank rows in each input copy.
+Stop **Live** and **Auto detect**. Choose **Sequential RGBW** → **RGB 8x / W 1x** → **55.6 ms** → **Apply**. Select **New CSV** and choose a fresh file. For commissioning use a separate file from the juice measurements.
 
-**Worked check.** If five corrected water readings average 1,000 counts and the corrected sample gives 500 counts, T = 0.500 and A = 0.301. A zero signal has no finite absorbance. Preserve the raw file and investigate the light path.
+### 2. Record the water blank
 
-### Juice calibration and prediction
+1. Mark one non-optical side so the cell always faces the same way. Mark a fill line above **32.5 mm from the seat** to cover the full 15 mm bore centred at 25 mm.
+2. Fill with distilled or deionised water away from the enclosure. Remove bubbles, fit the cap and wipe the optical windows dry.
+3. Seat the cell fully with the clear faces across the beam. Fit the opaque cover.
+4. Enter `water-start` under **Sample ID**, set **Water scans** to at least **5** and press **Set water blank**. Wait for the series to finish. Each scan has its own `capture_id`. The software assigns the shared `blank_id`.
 
-Water sets the optical baseline. To check transfer to another build, use known juice fractions prepared by volume. For example, dilute 3.00 mL of stock to 10.00 mL final volume for nominal 30% v/v. Record product, batch, volumes, preparation ID, date, blank and exposure. Check blackcurrant, orange and pineapple at 10% intervals from 10 to 100% v/v, with undiluted stock at 100%. Mix consistently and control time to settling. Keep repeats of the same preparation together and reserve independent preparations and days for assessment. Recalibrate if changing stock or optics shifts the controls. This is a replication procedure, independent of the historical measurements.
+### 3. Check the blank before accepting samples
 
-The dashboard's **Auto detect** loads `analysis/model_v1/model.json`. The study uses a separate offline model. First [unpack the study inputs](reproduce.md) in a fresh copy. To reproduce the historical folds, exclusions and first/last capture rules, run the first two commands below in a working copy. The third command applies the all-days refit to an example recording. Substitute the path of a compatible raw CSV to score another recording. Load only trusted local model files.
+Leave the water cell in place. Change **Sample ID** to `water-fixed` and press **Capture** five times, waiting for each scan to finish. Remove and reinsert the cell in the same orientation. Repeat five captures as `water-reseated`. Use these independent readings to test the blank.
+
+| Check | Acceptance guide | If it fails |
+|---|---|---|
+| Mean water transmittance per band in each set | 0.95–1.05 | Check orientation, fill height and fingerprints. Reblank. |
+| Variation within each five-scan set | 100 × sample standard deviation of T / mean T below 5% | Check for movement, bubbles and loose LEDs. |
+| Water signal | Aim below 18,000 counts (90% of full scale) | Check gain and alignment. A changed exposure requires recalibration. |
+| Final dark and light registers | Study requires zero dark counts and all counts in 0–19,599 | Inspect shielding and clipping. Keep the original file. |
+| Corrected water and sample signals | At least 10 counts in each core channel | Inspect illumination. Flag a persistently opaque sample. |
+
+The first three rows are commissioning targets. The last two describe the study software checks. The 14 core channels, in nm, are **B** 450, 475 · **G** 450, 475, 515, 550, 555 · **R** 555, 600, 640 · **W** 515, 555, 600, 640.
+
+For each source and band, subtract the paired dark count from the illuminated count. Divide the corrected sample by the mean corrected water signal to get transmittance **T**. Apparent absorbance is **−log₁₀(T)**. For example, 500 corrected counts against 1,000 for water gives T = 0.500 and absorbance = 0.301. Retain T above 1 for diagnosis. A zero signal has no finite absorbance.
+
+### 4. Prepare and measure known dilutions
+
+<img src="photos/samples.jpeg" width="460" alt="Rack of rectangular cuvettes arranged by dilution and juice on 12 December">
+
+*Sample rack used on 12 December 2026. The offline study covers blackcurrant, orange and pineapple. Use the recorded sample IDs to identify the analysed series.*
+
+1. Prepare 10–100% stock by volume in ten percentage point steps. For 30%, dilute 3.00 mL of stock to **10.00 mL final volume** in a separate vessel. Transfer only enough to reach the cuvette fill line. Use undiluted stock for 100%.
+2. Record the product, batch, volumes, preparation ID and date. Mix consistently and keep the delay before reading constant. Reserve independent preparations and days for testing.
+3. Open a new measurement CSV and **repeat step 2** to put the matching blank in that file. Check a known dilution before measuring unknowns.
+4. Enter a unique **Sample ID**, insert the clean, dry, filled cell and replace the light cover. Select **Capture** for one scan or **Repeat 10** for ten. Leave the cell still until completion.
+5. Check water every ten sample captures and at the end. If T drifts by more than 5% from unity, flag the interval, investigate and reblank before repeating affected samples. Reblank after changing settings, disturbing optics, reconnecting or opening a new file.
+6. Preserve the original CSV. For prediction, make a copy with juice captures and their linked blank rows. Exclude water checks and other control samples from that copy. Keep repeated scans from one preparation together.
+
+### 5. Compare against a reference instrument
+
+<img src="photos/reference.jpeg" width="460" alt="Evolution 220 and computer showing reference spectra alongside the cuvette rack">
+
+*Laboratory reference setup. The Evolution 220 recorded spectra for comparison with OpenJuice.*
+
+For a repeat comparison, blank the reference instrument with the same water and match sample IDs, optical path, orientation and time after mixing. Save the exported spectra. Compare absorbance at the nominal sensor wavelengths and record any mismatch in bandwidth or geometry. Cloudy samples can scatter light differently into the two detectors. The [study archive](../study-inputs.zip) includes the three reference exports.
+
+### 6. Choose the prediction workflow
+
+**Immediate result.** Use [Auto detect](operation.md) with `analysis/model_v1/model.json`. Automatic results go into a separate history.
+
+**Offline study.** Follow the [replay guide](reproduce.md) in a clean copy to verify the archive, train and check the model. Then score your raw measurement copy from the project root, replacing the example filename as needed.
 
 ```powershell
-.\.venv\Scripts\python.exe -m analysis.juice_study.run
-.\.venv\Scripts\python.exe -m analysis.juice_study.verify
 .\.venv\Scripts\python.exe -m analysis.juice_study.predict openjuice_data/blackcurrent-1212.csv
 ```
 
-In `analysis/juice_study/results/`, inspect `audit.csv` and `day_nested/predictions.csv`. The inference command reads `all_days.joblib`, fitted on all 138 groups. It pools by sample ID and blank, checks the raw pairs, aggregates spectral features by their medians and returns the estimated class, bounded fraction in percent and nearest nominal level. A malformed scan or a near-water group can stop the file. Use a unique label per preparation. As a software check, the example should return 20 rows. For `blackcurrent20a` the recorded refit predicts blackcurrant, 21.293% v/v, rounded level 20%. This checks numerical reproduction only. The 10–100% range and three named juices define its intended scope.
+Check the predicted type, estimated percentage and nearest level. The example should give 20 rows including blackcurrant at 21.293% for `blackcurrent20a`. The all-days refit already saw this example. Use `day_nested/predictions.csv` for held-out performance. Stop and inspect the raw pairs if the scorer reports a malformed scan or near-water group.
 
 ## A7. Quick guide for the operator
 
-> **Photo 4 pending** — Capped cell showing the fill line and orientation mark beside the holder. Suggested file `docs/photos/04-operation.jpg`.
+<img src="photos/blackcurrant.jpeg" width="520" alt="White light illuminating blackcurrant juice with the small cover removed">
+
+*The cover was removed to show white light passing through the blackcurrant sample. Replace it before taking any measurement. Discard readings made with the cover off.*
+
+**Before starting**, use the computer configured in A5. Never pour liquid into the enclosure. A 30% result means 30 mL of stock per 100 mL of final mixture.
 
 1. Put the instrument on a dry, level bench. Plug it into the computer and open OpenJuice. Check **Connect**. Start **New CSV**, keep the settings supplied by the engineer and stop **Live**.
 2. Fill the clear cell to its line with the supplied pure water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.

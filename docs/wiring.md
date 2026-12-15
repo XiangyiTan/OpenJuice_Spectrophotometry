@@ -1,6 +1,6 @@
 # Electrical assembly
 
-> **Photo 3 pending** — Unpowered breadboard showing the rail links, transistor and each series resistor. Suggested file `docs/photos/03-wiring.jpg`.
+See the [open enclosure photograph](photos/interior.jpeg) for cable routing. Use the diagram below for continuity checks before applying power.
 
 Wire Figure A2 with power disconnected. Check the [Nano pinout](https://docs.arduino.cc/resources/pinouts/ABX00069-full-pinout.pdf), [SparkFun breakout](https://docs.sparkfun.com/SparkFun_Spectral_Sensor_Breakout_AS7343_Qwiic/hardware_overview/) and [2N3904 package drawing](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf) against the actual parts.
 
