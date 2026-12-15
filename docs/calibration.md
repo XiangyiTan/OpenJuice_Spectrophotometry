@@ -1,6 +1,6 @@
 # Calibration and analysis
 
-Start with a connected instrument and a clean **4.5 mL rectangular cuvette**. Capacity describes the cell, not the volume required for every reading. The original model and optical path are unconfirmed. For replication, select a nominal 10 mm optical path, verify it on the packaging and use the same cell type throughout.
+Start with a connected instrument and a clean **4.5 mL rectangular cuvette**. Dispense **4.0 mL per reading**, leaving 0.5 mL of headspace. The original model and optical path are unconfirmed. For replication, select a nominal 10 mm optical path, verify it on the packaging and use the same cell type throughout.
 
 ### 1. Fix the settings
 
@@ -8,8 +8,8 @@ Stop **Live** and **Auto detect**. Choose **Sequential RGBW** → **RGB 8x / W 1
 
 ### 2. Record the water blank
 
-1. Mark one non-optical side so the cell always faces the same way. Mark a fill line above **32.5 mm from the seat** to cover the full 15 mm bore centred at 25 mm.
-2. Fill with distilled or deionised water away from the enclosure. Remove bubbles, fit the cap and wipe the optical windows dry.
+1. Mark one non-optical side so the cell always faces the same way. Check that 4.0 mL reaches above **32.5 mm from the seat** to cover the 15 mm bore centred at 25 mm. Mark that liquid level. If it is too low, check the cell geometry before continuing.
+2. Dispense 4.0 mL of deionised (DI) water away from the enclosure. Remove bubbles, fit the cap and wipe the optical windows dry.
 3. Seat the cell fully with the clear faces across the beam. Fit the opaque cover.
 4. Enter `water-start` under **Sample ID**, set **Water scans** to at least **5** and press **Set water blank**. Wait for the series to finish. Each scan has its own `capture_id`. The software assigns the shared `blank_id`.
 
@@ -35,8 +35,26 @@ For each source and band, subtract the paired dark count from the illuminated co
 
 *Sample rack used on 12 December 2026. The offline study covers blackcurrant, orange and pineapple. Use the recorded sample IDs to identify the analysed series.*
 
-1. Prepare 10–100% stock by volume in ten percentage point steps. For 30%, dilute 3.00 mL of stock to **10.00 mL final volume** in a separate vessel. Transfer only enough to reach the cuvette fill line. Use undiluted stock for 100%.
-2. Record the product, batch, volumes, preparation ID and date. Mix consistently and keep the delay before reading constant. Reserve independent preparations and days for testing.
+Use **Sainsbury’s orange juice, Sainsbury’s pineapple juice or Sainsbury’s blackcurrant drink** directly from the carton as the stock. Use a pipette that can dispense 0.1 mL increments for accuracy. A small syringe with 0.1 mL graduations is an alternative. The nominal concentration is 100 × stock volume / 4.0 mL. A 100% blackcurrant sample contains undiluted packaged drink.
+
+| Stock (% v/v) | Packaged drink (mL) | DI water (mL) |
+|---:|---:|---:|
+| 0 | 0.0 | 4.0 |
+| 10 | 0.4 | 3.6 |
+| 20 | 0.8 | 3.2 |
+| 30 | 1.2 | 2.8 |
+| 40 | 1.6 | 2.4 |
+| 50 | 2.0 | 2.0 |
+| 60 | 2.4 | 1.6 |
+| 70 | 2.8 | 1.2 |
+| 80 | 3.2 | 0.8 |
+| 90 | 3.6 | 0.4 |
+| 100 | 4.0 | 0.0 |
+
+For **40% orange**, combine 1.6 mL of orange juice with 2.4 mL of DI water. At **50%**, use 2.0 mL of each. Reserve 0% for water blanks and controls. Only the 10–100% levels enter the three-drink model.
+
+1. Label each 4.5 mL cuvette on a non-optical face. Record the product, batch, preparation ID, volumes and date. Use separate tips for water and each stock to prevent carry-over.
+2. Working away from the instrument, dispense the two volumes directly into the cuvette for a total of **4.0 mL**. Cap and mix gently. Remove bubbles and wipe the outside dry. Keep the mixing-to-reading interval consistent and reserve independent preparations and days for testing.
 3. Open a new measurement CSV and **repeat step 2** to put the matching blank in that file. Check a known dilution before measuring unknowns.
 4. Enter a unique **Sample ID**, insert the clean, dry, filled cell and replace the light cover. Select **Capture** for one scan or **Repeat 10** for ten. Leave the cell still until completion.
 5. Check water every ten sample captures and at the end. If T drifts by more than 5% from unity, flag the interval, investigate and reblank before repeating affected samples. Reblank after changing settings, disturbing optics, reconnecting or opening a new file.
@@ -47,6 +65,8 @@ For each source and band, subtract the paired dark count from the illuminated co
 <img src="photos/reference.jpeg" width="460" alt="Evolution 220 and computer showing reference spectra alongside the cuvette rack">
 
 *Laboratory reference setup. The Evolution 220 recorded spectra for comparison with OpenJuice.*
+
+We compared only **orange juice, pineapple juice and blackcurrant drink**. Apple juice appears in the laboratory photograph but was never used in the experiment or the model. Match the three products by their recorded sample IDs and dilution levels rather than the position of cartons in the photograph.
 
 For a repeat comparison, blank the reference instrument with the same water and match sample IDs, optical path, orientation and time after mixing. Save the exported spectra. Compare absorbance at the nominal sensor wavelengths and record any mismatch in bandwidth or geometry. Cloudy samples can scatter light differently into the two detectors. The [study archive](../study-inputs.zip) includes the three reference exports.
 

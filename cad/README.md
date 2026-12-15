@@ -12,11 +12,11 @@ Open `cad/OpenJuice_Assembly.scad` in OpenSCAD. Set `explosion` to 0 for the ass
 
 **Figure A1.** Optical module in section. Light enters the 15 mm bore at left, crosses the vertical cuvette pocket and reaches the sensor board at right. The supplied lid matches the rotated installation in A3. Source drawing from `cad/enclosure_path_section.png`.
 
-Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a clean pipette or volumetric glassware and lint-free wipes available.
+Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a pipette capable of 0.1 mL increments or a small graduated syringe and lint-free wipes available.
 
 ### Printer and plate layout
 
-The prototype used a **Bambu Lab P2S, 0.4 mm nozzle and default slicer settings**. Choose opaque black PLA to limit light leakage and internal reflections. Opaque black PLA+ or PETG are alternatives to test with the matching material profile. Check fit and dark readings again after a material change.
+The prototype used a **Bambu Lab P2S with a 0.4 mm nozzle**. See the [saved plate](../cad/OpenJuice_p2s.gcode.3mf) for the slicer settings. Choose opaque black PLA to limit light leakage and internal reflections. Opaque black PLA+ or PETG are alternatives to test with the matching material profile. Check fit and dark readings again after a material change.
 
 The largest footprint is 103 × 123 mm, small enough for many desktop FDM printers. Auto-arrange the four parts on the P2S plate at full scale. For an A1 mini, start with the base and cap on one plate and the lid and optics on a second. Check [build area](https://www.print3dd.com/wp-content/uploads/2025/12/Brochure_Bambu-Lab_2025_compressed.pdf), brim and clearance in the slicer. Use an extra plate if needed. Scaling the parts would change the screw and cuvette fits.
 

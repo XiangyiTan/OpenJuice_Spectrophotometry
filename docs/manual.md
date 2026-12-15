@@ -9,12 +9,12 @@ Both LED packages must illuminate the same cuvette without moving between exposu
 
 <table>
 <tr><td width="54%"><img src="photos/assembly.png" alt="Annotated assembly with fasteners, optical path, breadboard and display"></td><td width="46%"><img src="photos/instrument.jpeg" alt="Assembled OpenJuice showing Scan 1/3 on its OLED"></td></tr>
-<tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343.</td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
+<tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343. <a href="bom.md">Bill of materials</a></td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
 </table>
 
 ## A1. Materials and expenditure
 
-**One instrument with OLED.** Count the parts fitted to one device. The table excludes spare parts, unused purchases and optional test pieces. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate estimate for filament.
+**One instrument with OLED.** Count the parts fitted to one device. The electronics subtotal excludes unused purchases and spares. Print cost covers the whole saved plate. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate Bambu Studio estimate for filament.
 
 | Component and supplier | Qty | Unit | Amount |
 |---|---:|---:|---:|
@@ -23,10 +23,10 @@ Both LED packages must illuminate the same cuvette without moving between exposu
 | [Cree C503B-WAN-CBBDB152 white LED, Ø5 mm](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | 1 | £0.24 | £0.24 |
 | [onsemi 2N3904BU NPN, TO-92](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) for white LED | 1 | £0.21 | £0.21 |
 | **Priced electronics** | | | **£29.86** |
-| Black PLA, four parts at solid volume | 0.1937 kg | £26.99/kg | £5.23 |
-| **Estimated subtotal** | | | **£35.09** |
+| Black PLA, complete P2S plate | 147.73 g | £24.99/kg | £3.69 |
+| **Estimated subtotal** | | | **£33.55** |
 
-This leaves **£39.91** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £37.99.
+This leaves **£41.45** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £36.45.
 
 ### Other items needed
 
@@ -42,9 +42,13 @@ This leaves **£39.91** of the £75 allowance before wiring, unpriced items and 
 
 For a replacement, [NTE Electronics NTE30158](https://datasheet.lcsc.com/datasheet/pdf/f47720ec44a5883460e0e3e49fbd32f8.pdf) is a 10 mm diffused common-anode RGB LED with four pins. Verify the pin order, fit and output at the project drive settings. Repeat water and known-dilution checks before transferring any calibration. Obtain new parts through an approved supplier.
 
-### Estimating print cost
+### Print cost from the saved plate
 
-The base, lid, optics and cap enclose 96.691, 33.634, 20.460 and 5.427 cm³ respectively, calculated from the closed STL meshes. At [1.24 g/cm³](https://www.filamentive.com/wp-content/uploads/2025/04/rPLA-TDS.pdf), 156.212 cm³ of solid PLA weighs about **194 g**. At [£26.99 per kg](https://www.filamentive.com/product/pla-black-3d-printer-filament/?attribute_weight=1KG), that gives **£5.23**. This is a solid-material estimate. Infill reduces the part mass, while supports, purge and failed prints add consumption. For a specific print, multiply total slicer grams by the local price per kg and divide by 1,000.
+[Download the Bambu Studio P2S print file (.gcode.3mf)](../cad/OpenJuice_p2s.gcode.3mf)
+
+Bambu Studio estimates **147.73 g of black PLA** (48.75 m) and **3 h 52 min** for one plate. At the saved rate, 0.14773 kg × £24.99/kg gives **£3.69** for filament. This excludes electricity, labour and failed prints. The estimate covers the base, lid, optical block, cap, both optional LED inserts and supports. The RGBW assembly leaves the single-source inserts out. Removing them changes the estimate.
+
+Open the saved plate in Bambu Studio to inspect its toolpaths. It targets a **Bambu Lab P2S with a 0.4 mm nozzle**, 0.20 mm layers, two wall loops, 15% sparse infill and automatic tree supports. For a different printer, nozzle or material, re-slice the [STLs](../cad/print-rgbw.zip) with the matching profile.
 
 ## A2. Drawings, print files and tools
 
@@ -60,11 +64,11 @@ Open `cad/OpenJuice_Assembly.scad` in OpenSCAD. Set `explosion` to 0 for the ass
 
 **Figure A1.** Optical module in section. Light enters the 15 mm bore at left, crosses the vertical cuvette pocket and reaches the sensor board at right. The supplied lid matches the rotated installation in A3. Source drawing from `cad/enclosure_path_section.png`.
 
-Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a clean pipette or volumetric glassware and lint-free wipes available.
+Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a pipette capable of 0.1 mL increments or a small graduated syringe and lint-free wipes available.
 
 ### Printer and plate layout
 
-The prototype used a **Bambu Lab P2S, 0.4 mm nozzle and default slicer settings**. Choose opaque black PLA to limit light leakage and internal reflections. Opaque black PLA+ or PETG are alternatives to test with the matching material profile. Check fit and dark readings again after a material change.
+The prototype used a **Bambu Lab P2S with a 0.4 mm nozzle**. See the [saved plate](../cad/OpenJuice_p2s.gcode.3mf) for the slicer settings. Choose opaque black PLA to limit light leakage and internal reflections. Opaque black PLA+ or PETG are alternatives to test with the matching material profile. Check fit and dark readings again after a material change.
 
 The largest footprint is 103 × 123 mm, small enough for many desktop FDM printers. Auto-arrange the four parts on the P2S plate at full scale. For an A1 mini, start with the base and cap on one plate and the lid and optics on a second. Check [build area](https://www.print3dd.com/wp-content/uploads/2025/12/Brochure_Bambu-Lab_2025_compressed.pdf), brim and clearance in the slicer. Use an extra plate if needed. Scaling the parts would change the screw and cuvette fits.
 
@@ -141,9 +145,51 @@ py -3.12 -m venv .venv
 1. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Check the OLED connection message if fitted. Use a test CSV and the individual illumination settings to check that each source lights alone. Close the enclosure. Select **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Check a capture under stable and changing room light. Investigate dark counts before blanking.
 2. Confirm that each complete manual RGBW capture has one `capture_id`, four DARK and four final DATA rows plus intermediate PREVIEW rows. Each row contains 18 registers, exposure, light state and timing. Use the raw CSV for analysis. The companion `.scans.csv` summarises sample scans. **Demo** is synthetic.
 
+### Acquisition panel
+
+![OpenJuice Acquisition tab showing the connection controls, four spectral plots and channel quality table](../docs/photos/acquisition.png)
+
+*Figure A3. Acquisition before connection. COM4 is an example. Maximise the window to see the illumination, plot and export controls at the right.*
+
+For a first measurement, connect the instrument, apply the study settings, start a new file and take the water blank described in A6. Wait for **Blanks 4/4** before measuring the sample. The four plots show the response under each light source. The horizontal axis gives the sensor band centre in nanometres.
+
+| Control | How to use it |
+|---|---|
+| **Serial port**, **Refresh**, **Connect**, **Disconnect** | Refresh the list after plugging in the Nano. Select its port, connect and check the status at the top right. Disconnect after the last scan to release the port. |
+| **Demo** | Explore simulated scans without hardware. Demo readings do not enter the raw log. |
+| **Gain**, **Integration**, **Apply** | Gain amplifies the detector signal. Integration sets the exposure duration. Use **RGB 8x / W 1x** and **55.6 ms** for the study. Auto or fixed gains are available for diagnostics. Apply clears the reference, so take another blank. |
+| **Illumination** | Select a single LED for alignment, Sequential RGB for three colours or **Sequential RGBW** for the study. |
+| **Sample ID**, **New CSV** | Choose an unused file name to start the session. Give each preparation a unique ID before recording. The footer tracks the file, blanks and captures. |
+| **Water scans**, **Set water blank** | Choose at least five repeats, insert DI water, fit the cover and start the reference series. A separate mean is stored for each source. |
+| **Capture**, **Repeat 10**, **Repeat 50** | Record one complete scan or a batch under the same ID. Keep the cell still. Repeated scans measure repeatability within a preparation. |
+| **Live**, **Stop** | Live keeps acquiring and logging sample scans. Use a test CSV for alignment. Stop ends live or automatic operation and lets the current repeat scan finish. |
+| **Plot selector**, **Save figure** | Raw counts shows the illuminated reading. Dark corrected subtracts background. Sample + water overlays the signals. Sample − water plots their difference. Transmittance (%) and Absorbance use the reference. Stop acquisition and save the complete plot for a record. |
+| **Auto detect**, **Stop detection** | Activate the empty-holder check and three-scan estimate. Manual CSV logging pauses. Stop detection to resume manual recording. |
+| **Choose model**, **Results** | Select a compatible dashboard JSON model while idle. Results opens the saved prediction history. In the review dialog, **Store result** saves a labelled test and **Discard** skips it. **Close** dismisses the history. |
+
+Read **Light** and **nm** together to identify a channel. **Dark** and **On** are counts with the LED off and on. **SAT** flags either reading at or above 98% of full scale. **LOW** flags fewer than 10 net counts. **OK** clears those two checks only. Use A6 to assess the blank and drift.
+
+### Analysis panel
+
+![Analysis tab showing a held-out day, training and validation rows, confusion matrices and estimates](../docs/photos/analysis.png)
+
+*Figure A4. Model workbench with 12 December held out. This example has 86 training and 59 validation spectra. The separate offline study uses 138 groups across three held-out days.*
+
+Analysis works on saved measurements without a serial connection. To explore the project data, [extract the archived inputs](../docs/reproduce.md) in a clean working copy first. In **Model workbench**, work from the recording controls on the left to the fit and export controls on the right.
+
+1. **Load and check recordings.** **Reload recordings** reads the known files, clears manually imported rows and reapplies the split preset. **Import raw CSV** adds a dashboard recording. Give recordings from the same material the same group name. **Capture audit** lists scan decisions and file errors. Use **Save audit CSV** to retain them.
+2. **Choose the split.** Select a held-out date or the 30%, 60% and 90% levels and press **Apply split**. **Clear assignments** followed by **Apply split** resets the selection. Use **Filter** to find rows. Select rows and press **Training**, **Validation** or **Ignore** to assign their groups. Keep all repeats of a preparation together.
+3. **Fit and test.** Choose **Auto tune** to compare models using training folds, or select **Two-stage white**, **White ridge** or **RGBW ridge** for a fixed method. Include at least two concentrations per drink in training. Press **Train and validate** to score the reserved groups.
+4. **Read the plots.** Choose **Absorbance** or **Transmittance** to inspect spectra. **Validation results** shows actual classes in rows and predictions in columns. Diagonal counts are correct. The scatter plot compares prepared and estimated percentages. Points near the dashed line have small errors.
+5. **Export.** **Save plot** writes a PNG or PDF. **Save CSV** exports predictions in the validation view after training, otherwise prepared rows with their split assignments. **Save model** exports fitted dashboard parameters as JSON for **Choose model**.
+
+**Lab comparison.** Select the drink and source/band, then use **Reload comparison** to refresh the paired 12 December data. **Save paired CSV** exports matched readings and **Save plot** exports the figure. Reference absorbance at or above 3 is visible but excluded from transfer fitting.
+
+**Grouped validation.** Use **Rebuild from raw** in a separate copy because it rewrites validation files. **Day** holds out a recording date. **Dec12** holds out one dilution across all three drinks and both preparations. Select a model and view to inspect matrices, predictions, errors, folds, controls or preparation records. In **By juice**, choose the drink and compare **Known juice** with **Automatic** routing. **Save CSV** exports the current table.
+
 ## A6. Calibration and analysis
 
-Start with a connected instrument and a clean **4.5 mL rectangular cuvette**. Capacity describes the cell, not the volume required for every reading. The original model and optical path are unconfirmed. For replication, select a nominal 10 mm optical path, verify it on the packaging and use the same cell type throughout.
+Start with a connected instrument and a clean **4.5 mL rectangular cuvette**. Dispense **4.0 mL per reading**, leaving 0.5 mL of headspace. The original model and optical path are unconfirmed. For replication, select a nominal 10 mm optical path, verify it on the packaging and use the same cell type throughout.
 
 ### 1. Fix the settings
 
@@ -151,8 +197,8 @@ Stop **Live** and **Auto detect**. Choose **Sequential RGBW** → **RGB 8x / W 1
 
 ### 2. Record the water blank
 
-1. Mark one non-optical side so the cell always faces the same way. Mark a fill line above **32.5 mm from the seat** to cover the full 15 mm bore centred at 25 mm.
-2. Fill with distilled or deionised water away from the enclosure. Remove bubbles, fit the cap and wipe the optical windows dry.
+1. Mark one non-optical side so the cell always faces the same way. Check that 4.0 mL reaches above **32.5 mm from the seat** to cover the 15 mm bore centred at 25 mm. Mark that liquid level. If it is too low, check the cell geometry before continuing.
+2. Dispense 4.0 mL of deionised (DI) water away from the enclosure. Remove bubbles, fit the cap and wipe the optical windows dry.
 3. Seat the cell fully with the clear faces across the beam. Fit the opaque cover.
 4. Enter `water-start` under **Sample ID**, set **Water scans** to at least **5** and press **Set water blank**. Wait for the series to finish. Each scan has its own `capture_id`. The software assigns the shared `blank_id`.
 
@@ -178,8 +224,26 @@ For each source and band, subtract the paired dark count from the illuminated co
 
 *Sample rack used on 12 December 2026. The offline study covers blackcurrant, orange and pineapple. Use the recorded sample IDs to identify the analysed series.*
 
-1. Prepare 10–100% stock by volume in ten percentage point steps. For 30%, dilute 3.00 mL of stock to **10.00 mL final volume** in a separate vessel. Transfer only enough to reach the cuvette fill line. Use undiluted stock for 100%.
-2. Record the product, batch, volumes, preparation ID and date. Mix consistently and keep the delay before reading constant. Reserve independent preparations and days for testing.
+Use **Sainsbury’s orange juice, Sainsbury’s pineapple juice or Sainsbury’s blackcurrant drink** directly from the carton as the stock. Use a pipette that can dispense 0.1 mL increments for accuracy. A small syringe with 0.1 mL graduations is an alternative. The nominal concentration is 100 × stock volume / 4.0 mL. A 100% blackcurrant sample contains undiluted packaged drink.
+
+| Stock (% v/v) | Packaged drink (mL) | DI water (mL) |
+|---:|---:|---:|
+| 0 | 0.0 | 4.0 |
+| 10 | 0.4 | 3.6 |
+| 20 | 0.8 | 3.2 |
+| 30 | 1.2 | 2.8 |
+| 40 | 1.6 | 2.4 |
+| 50 | 2.0 | 2.0 |
+| 60 | 2.4 | 1.6 |
+| 70 | 2.8 | 1.2 |
+| 80 | 3.2 | 0.8 |
+| 90 | 3.6 | 0.4 |
+| 100 | 4.0 | 0.0 |
+
+For **40% orange**, combine 1.6 mL of orange juice with 2.4 mL of DI water. At **50%**, use 2.0 mL of each. Reserve 0% for water blanks and controls. Only the 10–100% levels enter the three-drink model.
+
+1. Label each 4.5 mL cuvette on a non-optical face. Record the product, batch, preparation ID, volumes and date. Use separate tips for water and each stock to prevent carry-over.
+2. Working away from the instrument, dispense the two volumes directly into the cuvette for a total of **4.0 mL**. Cap and mix gently. Remove bubbles and wipe the outside dry. Keep the mixing-to-reading interval consistent and reserve independent preparations and days for testing.
 3. Open a new measurement CSV and **repeat step 2** to put the matching blank in that file. Check a known dilution before measuring unknowns.
 4. Enter a unique **Sample ID**, insert the clean, dry, filled cell and replace the light cover. Select **Capture** for one scan or **Repeat 10** for ten. Leave the cell still until completion.
 5. Check water every ten sample captures and at the end. If T drifts by more than 5% from unity, flag the interval, investigate and reblank before repeating affected samples. Reblank after changing settings, disturbing optics, reconnecting or opening a new file.
@@ -190,6 +254,8 @@ For each source and band, subtract the paired dark count from the illuminated co
 <img src="photos/reference.jpeg" width="460" alt="Evolution 220 and computer showing reference spectra alongside the cuvette rack">
 
 *Laboratory reference setup. The Evolution 220 recorded spectra for comparison with OpenJuice.*
+
+We compared only **orange juice, pineapple juice and blackcurrant drink**. Apple juice appears in the laboratory photograph but was never used in the experiment or the model. Match the three products by their recorded sample IDs and dilution levels rather than the position of cartons in the photograph.
 
 For a repeat comparison, blank the reference instrument with the same water and match sample IDs, optical path, orientation and time after mixing. Save the exported spectra. Compare absorbance at the nominal sensor wavelengths and record any mismatch in bandwidth or geometry. Cloudy samples can scatter light differently into the two detectors. The [study archive](../study-inputs.zip) includes the three reference exports.
 
@@ -214,7 +280,7 @@ Check the predicted type, estimated percentage and nearest level. The example sh
 **Before starting**, use the computer configured in A5. Never pour liquid into the enclosure. A 30% result means 30 mL of stock per 100 mL of final mixture.
 
 1. Put the instrument on a dry, level bench. Plug it into the computer and open OpenJuice. Check **Connect**. Start **New CSV**, keep the settings supplied by the engineer and stop **Live**.
-2. Fill the clear cell to its line with the supplied pure water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.
+2. Fill the clear cell to its 4.0 mL line with the supplied DI water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.
 3. For an immediate estimate, select **Auto detect**. Remove the small cover and cell. Wait for **Empty detected**. Fit a dry, capped sample cell and replace the cover. Keep still through the three-second settling period and three scans until the sound. Read the juice name and estimated percentage on the computer or display. Only use the three calibrated juices. The reading gives no information about freshness or fitness to drink.
 4. For a known test, enter the true juice, percentage and preparation ID. Choose **Store result**, including for a wrong prediction. For an unknown, record the display separately and use **Discard** to avoid inventing a true label. Stored tests appear under **Results** and in `openjuice_data/detection_results`. Wait for the empty prompt between samples.
 5. To save raw measurements for the report model, stop detection and allow the current exposure to finish. Enter the sample ID, then press **Repeat 10**. Keep the cell still until the sound. **Capture** saves one scan. Automatic estimates use a separate history and do not populate this file. Give the raw CSV to the analyst for A6.

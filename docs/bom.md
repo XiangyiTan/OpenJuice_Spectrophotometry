@@ -1,6 +1,6 @@
 # Bill of materials and expenditure
 
-**One instrument with OLED.** Count the parts fitted to one device. The table excludes spare parts, unused purchases and optional test pieces. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate estimate for filament.
+**One instrument with OLED.** Count the parts fitted to one device. The electronics subtotal excludes unused purchases and spares. Print cost covers the whole saved plate. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate Bambu Studio estimate for filament.
 
 | Component and supplier | Qty | Unit | Amount |
 |---|---:|---:|---:|
@@ -9,10 +9,10 @@
 | [Cree C503B-WAN-CBBDB152 white LED, Ø5 mm](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | 1 | £0.24 | £0.24 |
 | [onsemi 2N3904BU NPN, TO-92](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) for white LED | 1 | £0.21 | £0.21 |
 | **Priced electronics** | | | **£29.86** |
-| Black PLA, four parts at solid volume | 0.1937 kg | £26.99/kg | £5.23 |
-| **Estimated subtotal** | | | **£35.09** |
+| Black PLA, complete P2S plate | 147.73 g | £24.99/kg | £3.69 |
+| **Estimated subtotal** | | | **£33.55** |
 
-This leaves **£39.91** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £37.99.
+This leaves **£41.45** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £36.45.
 
 ### Other items needed
 
@@ -28,8 +28,12 @@ This leaves **£39.91** of the £75 allowance before wiring, unpriced items and 
 
 For a replacement, [NTE Electronics NTE30158](https://datasheet.lcsc.com/datasheet/pdf/f47720ec44a5883460e0e3e49fbd32f8.pdf) is a 10 mm diffused common-anode RGB LED with four pins. Verify the pin order, fit and output at the project drive settings. Repeat water and known-dilution checks before transferring any calibration. Obtain new parts through an approved supplier.
 
-### Estimating print cost
+### Print cost from the saved plate
 
-The base, lid, optics and cap enclose 96.691, 33.634, 20.460 and 5.427 cm³ respectively, calculated from the closed STL meshes. At [1.24 g/cm³](https://www.filamentive.com/wp-content/uploads/2025/04/rPLA-TDS.pdf), 156.212 cm³ of solid PLA weighs about **194 g**. At [£26.99 per kg](https://www.filamentive.com/product/pla-black-3d-printer-filament/?attribute_weight=1KG), that gives **£5.23**. This is a solid-material estimate. Infill reduces the part mass, while supports, purge and failed prints add consumption. For a specific print, multiply total slicer grams by the local price per kg and divide by 1,000.
+[Download the Bambu Studio P2S print file (.gcode.3mf)](../cad/OpenJuice_p2s.gcode.3mf)
+
+Bambu Studio estimates **147.73 g of black PLA** (48.75 m) and **3 h 52 min** for one plate. At the saved rate, 0.14773 kg × £24.99/kg gives **£3.69** for filament. This excludes electricity, labour and failed prints. The estimate covers the base, lid, optical block, cap, both optional LED inserts and supports. The RGBW assembly leaves the single-source inserts out. Removing them changes the estimate.
+
+Open the saved plate in Bambu Studio to inspect its toolpaths. It targets a **Bambu Lab P2S with a 0.4 mm nozzle**, 0.20 mm layers, two wall loops, 15% sparse infill and automatic tree supports. For a different printer, nozzle or material, re-slice the [STLs](../cad/print-rgbw.zip) with the matching profile.
 
 [Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

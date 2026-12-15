@@ -1,21 +1,29 @@
 # OpenJuice
 
-OpenJuice measures the light transmitted through a removable cuvette under red, green, blue and white illumination. A Nano 33 BLE Sense Rev2 reads an AS7343 sensor. The desktop dashboard records measurements and estimates the juice type and stock fraction in water.
+A compact, USB-powered spectrophotometer for identifying fruit drinks and estimating their dilution in water.
 
 **[Operate a prepared instrument](docs/operation.md) · [Build and calibrate](docs/manual.md) · [Reproduce the results without hardware](docs/reproduce.md)**
 
 <table>
 <tr><td width="54%"><img src="docs/photos/assembly.png" alt="Annotated assembly with fasteners, optical path, breadboard and display"></td><td width="46%"><img src="docs/photos/instrument.jpeg" alt="Assembled OpenJuice showing Scan 1/3 on its OLED"></td></tr>
-<tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343.</td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
+<tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343. <a href="docs/bom.md">Bill of materials</a></td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
 </table>
 
-## What the prototype measured
+## What OpenJuice does
 
-The December study covered blackcurrant, orange and pineapple at 10–100% v/v in ten percentage point steps. With each day held out in turn, the offline model identified **129 of 138 groups (93.5%)**. The mean absolute concentration error was **8.18 percentage points**. Only **67 of 138** groups had both the correct type and nearest dilution level. Treat the fraction as an estimate. The study did not assess freshness or other products.
+OpenJuice answers two questions about a small liquid sample. Which of the calibrated drinks does it most closely resemble, and how much of the sample came from the carton? Place 4.0 mL in a removable cuvette, close the light cover and start a scan. The dashboard and OLED show the estimated drink and percentage. A reading of 40% means an estimated 1.6 mL of the packaged drink in 4.0 mL of mixture.
 
-The sensor measures discrete bands. Each dark-corrected reading is divided by its matching water signal. Absorbance is apparent because suspended particles scatter light and the filters transmit a range of wavelengths. A change in LED placement, product or cuvette can change the calibration.
+We selected three Sainsbury’s products for testing — **blackcurrant drink, orange juice and pineapple juice**. The percentage refers to the product as sold, including any water already in it. Pure deionised water provides the 0% reference. The model covers 10–100% by volume and cannot assess freshness or reliably identify other products.
 
-**Choose the right recording mode.** Auto detect uses a three-scan dashboard model and a separate history. For the study workflow use manual **Capture** or **Repeat 10** with a water blank in the raw CSV. The offline scores above apply only to the held-out analysis.
+An Arduino Nano 33 BLE Sense Rev2 switches red, green, blue and white light through the cell in sequence. An AS7343 measures transmission in discrete wavelength bands. The software subtracts background counts and compares each band with water. The resulting pattern reflects both absorption and scattering, so changing the drink, optics or cell can affect the estimate.
+
+**For a quick reading**, use [Auto detect](docs/operation.md). It combines three scans and keeps a separate results history. **For experiments**, use [Capture or Repeat](dashboard/README.md) to record raw counts and blanks, then explore the spectra and assess predictions in the Analysis tab.
+
+### How well did it work?
+
+In the [offline study](docs/reproduce.md), we held out each recording day in turn. The model identified **129 of 138 sample groups (93.5%)**. The mean absolute error in dilution was **8.18 percentage points**. Only **67 of 138** groups had both the right drink and the nearest 10% level correct. These results describe the offline model. The live dashboard uses a separate model.
+
+[Device performance report (PDF, upload pending)](docs/performance-report.md)
 
 ## Build and use
 
