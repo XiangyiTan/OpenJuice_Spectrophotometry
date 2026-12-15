@@ -14,7 +14,16 @@ Use Table A3 before accepting a reading. Make wiring changes only with USB disco
 | Detector waits indefinitely | Remove the cell until the empty prompt appears. The stored empty profile is 292, 433, 343 and 197 corrected counts at 515, 555, 600 and 640 nm respectively. Check a covered empty holder at the study preset. If the build differs by more than 5.5% in any band, use manual capture and revalidate the profile in `dashboard/auto_detect.py` before automatic use. Near-water samples or white 515 nm transmission ≥84% can miss the trigger. Use manual capture for diagnosis. |
 | Estimate cancelled or implausible | Check for movement during the three scans. Repeat with a known dilution. Check the model and product identity. Withhold an estimate if the product or concentration falls outside calibration. |
 | Missing raw rows or failed save | Exit Demo and use manual capture. Close the CSV in other programs, confirm write access and wait for the scan to finish. Check the raw file for references, complete frames and IDs. |
-| Spill or suspected ingress | Stop use. Isolate USB power from a dry point if safe. Keep the instrument out of service until cleaned, dried and inspected by a technician. |
+| Spill or suspected ingress | Stop use, keep the case upright and follow the [spill response](#spill-response) below. |
+
+### Spill response
+
+1. **Stop the measurement and keep the enclosure upright.** Disconnect USB power at a dry, accessible point if safe. If the plug or surrounding equipment is wet, keep clear and ask a laboratory technician to isolate power.
+2. **Once power is isolated**, lift the cuvette straight out. For a few drops confined to the pocket, gently blot the floor with a folded lint-free tissue. Remove the tissue completely. Keep it out of the optical openings. Do not pour rinse water into the holder or tilt the case to drain it.
+3. **Check where the liquid went.** If liquid reached a side opening, the enclosure interior or a connector, or if the extent is uncertain, leave the device disconnected for technician inspection and cleaning. A dry-looking surface can still carry juice residue.
+4. **Before restarting**, confirm the pocket is clean, dry and free of fibres. Resolve any suspected ingress first. Repeat the dark and water checks in [A6](calibration.md) and verify a known dilution before accepting further readings. Discard the interrupted measurement.
+
+See also [Cleveland State University’s laboratory guidance on splashes into electrical equipment](https://www.csuohio.edu/sites/default/files/Chapter%204%20Laboratory%20equipment%20and%20Ficilities.pdf#page=16).
 
 ### Verification using archived frames
 

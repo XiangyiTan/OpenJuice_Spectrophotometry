@@ -27,4 +27,14 @@ The M labels follow the drawing and give nominal diameters. Use self-tapping scr
 
 **Board compatibility.** The guides accept an 83 × 55 mm breadboard. A full-size breadboard will not fit. An Uno may fit the available space with a different mounting arrangement. Check socket position, lid clearance, logic voltage, pin assignments and firmware support before substituting another board. The documented configuration uses the Nano.
 
+### Spill prevention and holder design
+
+**Leave room for movement.** Prepare **4.0 mL in a 4.5 mL cuvette** away from the instrument. The remaining 0.5 mL of headspace reduces the chance of liquid crossing the rim during handling. Cap the cell and wipe the outside dry before insertion.
+
+**Keep a secure grip.** The holder is shallower than the cuvette. With the opaque cover removed, the exposed upper sides give the operator room to pinch the cell between thumb and forefinger and lift it straight out. Check this fit with an empty cell before filling it. Grip above the optical windows to avoid fingerprints.
+
+**Keep small drips below the optics.** The [section drawing](../cad/enclosure_path_section.png) shows the LED and sensor facing each other across the raised optical path. The 15 mm bore is centred 25 mm above the solid PLA seat, so its lower edge is **17.5 mm above the floor**. Small drips can collect in the recessed pocket below the openings while the instrument stays upright.
+
+The pocket has no verified liquid seal. From the [CAD dimensions](../cad/enclosure.scad), the empty space below the bore is approximately 14.8 × 14.8 × 17.5 mm³ = **3.83 mL**. An inserted cuvette leaves less space. A full 4.0 mL spill can reach the optical openings, so follow the [spill response](troubleshooting.md#spill-response) before using the instrument again.
+
 [Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

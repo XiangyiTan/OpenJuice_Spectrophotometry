@@ -27,6 +27,8 @@ In the [offline study](docs/reproduce.md), we held out each recording day in tur
 
 ## Build and use
 
+[How the holder reduces spill risk](docs/assembly.md#spill-prevention-and-holder-design) · [What to do after a spill](docs/troubleshooting.md#spill-response)
+
 The [complete manual](docs/manual.md) follows section 4 of the coursework brief. Download the whole repository at one revision so the firmware, software and drawings stay together.
 
 | Section | Start here | What to check |

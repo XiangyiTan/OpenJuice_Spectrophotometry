@@ -105,6 +105,16 @@ The M labels follow the drawing and give nominal diameters. Use self-tapping scr
 
 **Board compatibility.** The guides accept an 83 × 55 mm breadboard. A full-size breadboard will not fit. An Uno may fit the available space with a different mounting arrangement. Check socket position, lid clearance, logic voltage, pin assignments and firmware support before substituting another board. The documented configuration uses the Nano.
 
+### Spill prevention and holder design
+
+**Leave room for movement.** Prepare **4.0 mL in a 4.5 mL cuvette** away from the instrument. The remaining 0.5 mL of headspace reduces the chance of liquid crossing the rim during handling. Cap the cell and wipe the outside dry before insertion.
+
+**Keep a secure grip.** The holder is shallower than the cuvette. With the opaque cover removed, the exposed upper sides give the operator room to pinch the cell between thumb and forefinger and lift it straight out. Check this fit with an empty cell before filling it. Grip above the optical windows to avoid fingerprints.
+
+**Keep small drips below the optics.** The [section drawing](../cad/enclosure_path_section.png) shows the LED and sensor facing each other across the raised optical path. The 15 mm bore is centred 25 mm above the solid PLA seat, so its lower edge is **17.5 mm above the floor**. Small drips can collect in the recessed pocket below the openings while the instrument stays upright.
+
+The pocket has no verified liquid seal. From the [CAD dimensions](../cad/enclosure.scad), the empty space below the bore is approximately 14.8 × 14.8 × 17.5 mm³ = **3.83 mL**. An inserted cuvette leaves less space. A full 4.0 mL spill can reach the optical openings, so follow the [spill response](troubleshooting.md#spill-response) before using the instrument again.
+
 ## A4. Electrical assembly
 
 See the [open enclosure photograph](photos/interior.jpeg) for cable routing. Use the diagram below for continuity checks before applying power.
@@ -277,14 +287,16 @@ Check the predicted type, estimated percentage and nearest level. The example sh
 
 *The cover was removed to show white light passing through the blackcurrant sample. Replace it before taking any measurement. Discard readings made with the cover off.*
 
-**Before starting**, use the computer configured in A5. Never pour liquid into the enclosure. A 30% result means 30 mL of stock per 100 mL of final mixture.
+**Before starting**, use the computer configured in A5. Prepare each cell away from the instrument. Fill only to **4.0 mL** in a 4.5 mL cell. Leave 0.5 mL of headspace, cap the cell and wipe it dry. A 30% result means 30 mL of stock per 100 mL of final mixture.
 
 1. Put the instrument on a dry, level bench. Plug it into the computer and open OpenJuice. Check **Connect**. Start **New CSV**, keep the settings supplied by the engineer and stop **Live**.
 2. Fill the clear cell to its 4.0 mL line with the supplied DI water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.
-3. For an immediate estimate, select **Auto detect**. Remove the small cover and cell. Wait for **Empty detected**. Fit a dry, capped sample cell and replace the cover. Keep still through the three-second settling period and three scans until the sound. Read the juice name and estimated percentage on the computer or display. Only use the three calibrated juices. The reading gives no information about freshness or fitness to drink.
+3. For an immediate estimate, select **Auto detect**. Remove the small cover. Pinch the exposed upper sides of the cell between thumb and forefinger and lift straight up. Wait for **Empty detected**. Fit a dry, capped sample cell and replace the cover. Keep still through the three-second settling period and three scans until the sound. Read the juice name and estimated percentage on the computer or display. Only use the three calibrated juices. The reading gives no information about freshness or fitness to drink.
 4. For a known test, enter the true juice, percentage and preparation ID. Choose **Store result**, including for a wrong prediction. For an unknown, record the display separately and use **Discard** to avoid inventing a true label. Stored tests appear under **Results** and in `openjuice_data/detection_results`. Wait for the empty prompt between samples.
 5. To save raw measurements for the report model, stop detection and allow the current exposure to finish. Enter the sample ID, then press **Repeat 10**. Keep the cell still until the sound. **Capture** saves one scan. Automatic estimates use a separate history and do not populate this file. Give the raw CSV to the analyst for A6.
 6. Press **Stop**, disconnect, unplug USB and remove the cell. Clean the cell away from the instrument. Keep liquids out of the enclosure. It has no verified liquid seal.
+
+**If liquid spills**, stop and keep the device upright. Disconnect USB from a dry point if safe. Follow the [spill response](troubleshooting.md#spill-response) before cleaning or reconnecting.
 
 ## A8. Troubleshooting
 
@@ -302,7 +314,16 @@ Use Table A3 before accepting a reading. Make wiring changes only with USB disco
 | Detector waits indefinitely | Remove the cell until the empty prompt appears. The stored empty profile is 292, 433, 343 and 197 corrected counts at 515, 555, 600 and 640 nm respectively. Check a covered empty holder at the study preset. If the build differs by more than 5.5% in any band, use manual capture and revalidate the profile in `dashboard/auto_detect.py` before automatic use. Near-water samples or white 515 nm transmission ≥84% can miss the trigger. Use manual capture for diagnosis. |
 | Estimate cancelled or implausible | Check for movement during the three scans. Repeat with a known dilution. Check the model and product identity. Withhold an estimate if the product or concentration falls outside calibration. |
 | Missing raw rows or failed save | Exit Demo and use manual capture. Close the CSV in other programs, confirm write access and wait for the scan to finish. Check the raw file for references, complete frames and IDs. |
-| Spill or suspected ingress | Stop use. Isolate USB power from a dry point if safe. Keep the instrument out of service until cleaned, dried and inspected by a technician. |
+| Spill or suspected ingress | Stop use, keep the case upright and follow the [spill response](#spill-response) below. |
+
+### Spill response
+
+1. **Stop the measurement and keep the enclosure upright.** Disconnect USB power at a dry, accessible point if safe. If the plug or surrounding equipment is wet, keep clear and ask a laboratory technician to isolate power.
+2. **Once power is isolated**, lift the cuvette straight out. For a few drops confined to the pocket, gently blot the floor with a folded lint-free tissue. Remove the tissue completely. Keep it out of the optical openings. Do not pour rinse water into the holder or tilt the case to drain it.
+3. **Check where the liquid went.** If liquid reached a side opening, the enclosure interior or a connector, or if the extent is uncertain, leave the device disconnected for technician inspection and cleaning. A dry-looking surface can still carry juice residue.
+4. **Before restarting**, confirm the pocket is clean, dry and free of fibres. Resolve any suspected ingress first. Repeat the dark and water checks in [A6](calibration.md) and verify a known dilution before accepting further readings. Discard the interrupted measurement.
+
+See also [Cleveland State University’s laboratory guidance on splashes into electrical equipment](https://www.csuohio.edu/sites/default/files/Chapter%204%20Laboratory%20equipment%20and%20Ficilities.pdf#page=16).
 
 ### Verification using archived frames
 
