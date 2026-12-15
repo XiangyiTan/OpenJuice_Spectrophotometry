@@ -683,7 +683,7 @@ L 971.928 660.312
 " clip-path="url(#p83f90e38c5)" style="fill: none; stroke: #bdcaca; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="fill: #152c3a; font: 700 25px 'DejaVu Sans'; text-anchor: start" x="36.072" y="45.536781" transform="rotate(-0 36.072 45.536781)">OpenJuice wiring schematic</text>
+    <text style="fill: #152c3a; font: 700 25px 'DejaVu Sans'; text-anchor: start" x="36.072" y="45.536781" transform="rotate(-0 36.072 45.536781)">OpenJuice Spectrophotometer wiring schematic</text>
    </g>
    <g id="text_2">
     <text style="fill: #405867; font: 12px 'DejaVu Sans'; text-anchor: start" x="36.072" y="73.47525" transform="rotate(-0 36.072 73.47525)">Arduino Nano 33 BLE Sense Rev2   /   USB-powered, 3.3 V logic</text>

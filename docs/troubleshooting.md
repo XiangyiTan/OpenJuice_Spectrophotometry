@@ -6,6 +6,8 @@ Use Table A3 before accepting a reading. Make wiring changes only with USB disco
 
 | Symptom | Check and corrective action |
 |---|---|
+| Python or import error | Run from the project root. If `py` is missing, substitute the path to Python 3.12. Install `requirements-study.txt` using the same virtual environment as the dashboard. Test Tk with `python -m tkinter` on a desktop. |
+| Capture requests a blank | Check the selected gain, exposure and file. Repeat the [water blank](calibration.md) after applying settings or starting a new file. Wait for **Blanks: 4/4** in RGBW mode. |
 | No PC connection | Use a data cable, close Serial Monitor, refresh the port and reselect the Nano. Check the paired sketch and dashboard. |
 | No sensor or blank display | Check 3.3 V, common ground, A4/A5 and cable orientation. An I²C scan should find the sensor at 0x39 and the display at 0x3C or 0x3D. Reload the measurement sketch after a scanner sketch. |
 | A colour is absent or swapped | Check common anode, individual resistors and D9–D11 mapping. For white, check D6, LED polarity, transistor pin order and base resistors. Test each source separately. |

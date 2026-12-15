@@ -1,6 +1,8 @@
 # Bill of materials and expenditure
 
-**One instrument with OLED.** Count the parts fitted to one device. The electronics subtotal excludes unused purchases and spares. Print cost covers the whole saved plate. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate Bambu Studio estimate for filament.
+**One OpenJuice Spectrophotometer with OLED.** Estimated cost against the £75 allowance is **£41.43**, leaving **£33.57**. Replacing the existing Nano adds £29.30, giving a total of **£70.73**. The existing controller, test samples and cuvettes are exempt under coursework §7.1.
+
+The first four prices come from the 18 November 2026 DigiKey UK request. Other parts use UK catalogue rates checked on 15 December 2026, allocated to quantities consumed. Filament uses the saved slicer rate. Prices exclude delivery and additional VAT. Buying whole packs can cost more.
 
 | Component and supplier | Qty | Unit | Amount |
 |---|---:|---:|---:|
@@ -10,11 +12,25 @@
 | [onsemi 2N3904BU NPN, TO-92](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) for white LED | 1 | £0.21 | £0.21 |
 | **Priced electronics** | | | **£29.86** |
 | Black PLA, complete P2S plate | 147.73 g | £24.99/kg | £3.69 |
-| **Estimated subtotal** | | | **£33.55** |
+| **Key electronics and printing** | | | **£33.55** |
+| 10 mm common-anode RGB LED, [Adafruit 848 price comparison](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/848/9770532) | 1 | £7.43/10 | £0.74 |
+| 0.25 W resistors, [200 Ω](https://uk.farnell.com/yageo/mfr-25fte52-200r/res-200r-0-25w-axial-metal-film/dp/3952700) and [other values](https://kitronik.co.uk/products/resistor-pack-of-100) | 6 | mixed | £0.09 |
+| [100 nF ceramic capacitor](https://kitronik.co.uk/products/3101-100n-capacitor-ceramic-50v-100nf-pack-of-50) | 1 | £1.85/50 | £0.04 |
+| [10 µF electrolytic capacitor](https://kitronik.co.uk/products/3102-10u-capacitor-electrolytic-16v-10uf-pack-of-25) | 1 | £0.75/25 | £0.03 |
+| [400-point breadboard, 83 × 55 mm](https://uk.farnell.com/c/tools-production-supplies/prototyping-tools-breadboards/solderless-breadboards?total-number-of-tie-points=400tie-points) | 1 | £2.21 | £2.21 |
+| [DuPont jumper conductors](https://uk.farnell.com/pro-signal/psg-jrbn40-mf/jumper-ribbon-cable-m-f-dev-eval/dp/2452752) | 16 | £5.20/40 | £2.08 |
+| [2.54 mm module header pins](https://kitronik.co.uk/products/4133-straight-single-row-pcb-pin-headers-254mm-36-way) | 10 | £0.27/36 | £0.08 |
+| [Insulating tape](https://uk.farnell.com/c/tools-production-supplies/tape/electrical-insulating-tape?brand=tesa&product-range=tesaflex-53948) | 0.50 m | £2.05/25 m | £0.04 |
+| [Micro-B USB data lead](https://kitronik.co.uk/products/4154-1m-usb-type-a-to-micro-b-usb-noodle-cable) | 1 | £1.50 | £1.50 |
+| [Self-tapping screws, four sizes](https://www.pts-uk.com/products/screws-for-plastics/pozi-pan-polyfix45) | 16 | mixed | £1.07 |
+| **Other stock excluding controller** | | | **£7.88** |
+| **Estimated cost against allowance** | | | **£41.43** |
+| [Arduino Nano 33 BLE Sense Rev2](https://enrgtech.co.uk/product/evaluation-boards-embedded-mcu-dsp/ET23885109/ABX00070) | 1 | £29.30 | £29.30 |
+| **Total including controller** | | | **£70.73** |
 
-This leaves **£41.45** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £36.45.
+The RGB LED was unmarked. The white LED and transistor part numbers refer to the order. Check the installed parts when rebuilding. The estimate uses 470 Ω per colour. Use the [assembly schedule](../cad/PLA_assembly.md) for screw lengths and heads. The short and countersunk screw prices use comparable catalogue sizes.
 
-### Other items needed
+### Selection and laboratory supplies
 
 | Item | Quantity and source |
 |---|---|
@@ -34,6 +50,8 @@ For a replacement, [NTE Electronics NTE30158](https://datasheet.lcsc.com/datashe
 
 Bambu Studio estimates **147.73 g of black PLA** (48.75 m) and **3 h 52 min** for one plate. At the saved rate, 0.14773 kg × £24.99/kg gives **£3.69** for filament. This excludes electricity, labour and failed prints. The estimate covers the base, lid, optical block, cap, both optional LED inserts and supports. The RGBW assembly leaves the single-source inserts out. Removing them changes the estimate.
 
-Open the saved plate in Bambu Studio to inspect its toolpaths. It targets a **Bambu Lab P2S with a 0.4 mm nozzle**, 0.20 mm layers, two wall loops, 15% sparse infill and automatic tree supports. For a different printer, nozzle or material, re-slice the [STLs](../cad/print-rgbw.zip) with the matching profile.
+Open the saved plate in Bambu Studio to inspect its toolpaths. It targets a **Bambu Lab P2S with a 0.4 mm nozzle**, 0.20 mm layers, two wall loops, 15% sparse infill and automatic tree supports.
+
+**Before printing**, review slicer warning `1000C001` in the saved plate. It flags a bed temperature above the filament profile setting. Use this plate for cost and toolpath reference. Check the actual printer, nozzle, plate and filament profiles, resolve the warning and re-slice the STLs before printing.
 
 [Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

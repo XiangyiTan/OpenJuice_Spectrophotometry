@@ -1,20 +1,22 @@
-# OpenJuice replication manual
+# OpenJuice Spectrophotometer replication manual
 
-**15 December 2026 · RGBW build · protocol 5**
+**V5 · RGBW build · protocol 5**
 
-Download the complete repository at the revision cited in the report. Extract it to a new writable folder. All commands start in the folder containing `dashboard` and `firmware`. Keep the original archive intact. See the [operator card](operation.md) or [offline replay](reproduce.md) for a shorter route.
+Download the complete repository at this revision for the RGBW build. The report QR points to the earlier study files. For those files use the [offline guide](reproduce.md). Extract it to a new writable folder. All commands start in the folder containing `dashboard` and `firmware`. Keep the original archive intact. See the [operator card](operation.md) or [offline replay](reproduce.md) for a shorter route.
 
 Both LED packages must illuminate the same cuvette without moving between exposures. The display is optional. The CAD gives a starting position for the emitters. See the [build record](submission-checklist.md) for confirmed settings and remaining checks.
 
 
 <table>
-<tr><td width="54%"><img src="photos/assembly.png" alt="Annotated assembly with fasteners, optical path, breadboard and display"></td><td width="46%"><img src="photos/instrument.jpeg" alt="Assembled OpenJuice showing Scan 1/3 on its OLED"></td></tr>
+<tr><td width="54%"><img src="photos/assembly.png" alt="Annotated assembly with fasteners, optical path, breadboard and display"></td><td width="46%"><img src="photos/instrument.jpeg" alt="Assembled OpenJuice Spectrophotometer showing Scan 1/3 on its OLED"></td></tr>
 <tr><td><b>Assembly.</b> The cuvette sits between the two LEDs and the AS7343. <a href="bom.md">Bill of materials</a></td><td><b>In operation.</b> The sample is covered and the OLED shows the first of three automatic scans.</td></tr>
 </table>
 
 ## A1. Materials and expenditure
 
-**One instrument with OLED.** Count the parts fitted to one device. The electronics subtotal excludes unused purchases and spares. Print cost covers the whole saved plate. Prices are November 2026 DigiKey UK unit prices before VAT and delivery, with a separate Bambu Studio estimate for filament.
+**One OpenJuice Spectrophotometer with OLED.** Estimated cost against the £75 allowance is **£41.43**, leaving **£33.57**. Replacing the existing Nano adds £29.30, giving a total of **£70.73**. The existing controller, test samples and cuvettes are exempt under coursework §7.1.
+
+The first four prices come from the 18 November 2026 DigiKey UK request. Other parts use UK catalogue rates checked on 15 December 2026, allocated to quantities consumed. Filament uses the saved slicer rate. Prices exclude delivery and additional VAT. Buying whole packs can cost more.
 
 | Component and supplier | Qty | Unit | Amount |
 |---|---:|---:|---:|
@@ -24,11 +26,25 @@ Both LED packages must illuminate the same cuvette without moving between exposu
 | [onsemi 2N3904BU NPN, TO-92](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) for white LED | 1 | £0.21 | £0.21 |
 | **Priced electronics** | | | **£29.86** |
 | Black PLA, complete P2S plate | 147.73 g | £24.99/kg | £3.69 |
-| **Estimated subtotal** | | | **£33.55** |
+| **Key electronics and printing** | | | **£33.55** |
+| 10 mm common-anode RGB LED, [Adafruit 848 price comparison](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/848/9770532) | 1 | £7.43/10 | £0.74 |
+| 0.25 W resistors, [200 Ω](https://uk.farnell.com/yageo/mfr-25fte52-200r/res-200r-0-25w-axial-metal-film/dp/3952700) and [other values](https://kitronik.co.uk/products/resistor-pack-of-100) | 6 | mixed | £0.09 |
+| [100 nF ceramic capacitor](https://kitronik.co.uk/products/3101-100n-capacitor-ceramic-50v-100nf-pack-of-50) | 1 | £1.85/50 | £0.04 |
+| [10 µF electrolytic capacitor](https://kitronik.co.uk/products/3102-10u-capacitor-electrolytic-16v-10uf-pack-of-25) | 1 | £0.75/25 | £0.03 |
+| [400-point breadboard, 83 × 55 mm](https://uk.farnell.com/c/tools-production-supplies/prototyping-tools-breadboards/solderless-breadboards?total-number-of-tie-points=400tie-points) | 1 | £2.21 | £2.21 |
+| [DuPont jumper conductors](https://uk.farnell.com/pro-signal/psg-jrbn40-mf/jumper-ribbon-cable-m-f-dev-eval/dp/2452752) | 16 | £5.20/40 | £2.08 |
+| [2.54 mm module header pins](https://kitronik.co.uk/products/4133-straight-single-row-pcb-pin-headers-254mm-36-way) | 10 | £0.27/36 | £0.08 |
+| [Insulating tape](https://uk.farnell.com/c/tools-production-supplies/tape/electrical-insulating-tape?brand=tesa&product-range=tesaflex-53948) | 0.50 m | £2.05/25 m | £0.04 |
+| [Micro-B USB data lead](https://kitronik.co.uk/products/4154-1m-usb-type-a-to-micro-b-usb-noodle-cable) | 1 | £1.50 | £1.50 |
+| [Self-tapping screws, four sizes](https://www.pts-uk.com/products/screws-for-plastics/pozi-pan-polyfix45) | 16 | mixed | £1.07 |
+| **Other stock excluding controller** | | | **£7.88** |
+| **Estimated cost against allowance** | | | **£41.43** |
+| [Arduino Nano 33 BLE Sense Rev2](https://enrgtech.co.uk/product/evaluation-boards-embedded-mcu-dsp/ET23885109/ABX00070) | 1 | £29.30 | £29.30 |
+| **Total including controller** | | | **£70.73** |
 
-This leaves **£41.45** of the £75 allowance before wiring, unpriced items and charges. Count only fitted leads. Where a [SparkFun 17912 Qwiic cable](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/17912/13998112) is used, add £1.45 per cable. The photograph confirms jumper wiring but does not identify the cable part numbers. With two purchased cables the subtotal would be £36.45.
+The RGB LED was unmarked. The white LED and transistor part numbers refer to the order. Check the installed parts when rebuilding. The estimate uses 470 Ω per colour. Use the [assembly schedule](../cad/PLA_assembly.md) for screw lengths and heads. The short and countersunk screw prices use comparable catalogue sizes.
 
-### Other items needed
+### Selection and laboratory supplies
 
 | Item | Quantity and source |
 |---|---|
@@ -48,7 +64,9 @@ For a replacement, [NTE Electronics NTE30158](https://datasheet.lcsc.com/datashe
 
 Bambu Studio estimates **147.73 g of black PLA** (48.75 m) and **3 h 52 min** for one plate. At the saved rate, 0.14773 kg × £24.99/kg gives **£3.69** for filament. This excludes electricity, labour and failed prints. The estimate covers the base, lid, optical block, cap, both optional LED inserts and supports. The RGBW assembly leaves the single-source inserts out. Removing them changes the estimate.
 
-Open the saved plate in Bambu Studio to inspect its toolpaths. It targets a **Bambu Lab P2S with a 0.4 mm nozzle**, 0.20 mm layers, two wall loops, 15% sparse infill and automatic tree supports. For a different printer, nozzle or material, re-slice the [STLs](../cad/print-rgbw.zip) with the matching profile.
+Open the saved plate in Bambu Studio to inspect its toolpaths. It targets a **Bambu Lab P2S with a 0.4 mm nozzle**, 0.20 mm layers, two wall loops, 15% sparse infill and automatic tree supports.
+
+**Before printing**, review slicer warning `1000C001` in the saved plate. It flags a bed temperature above the filament profile setting. Use this plate for cost and toolpath reference. Check the actual printer, nozzle, plate and filament profiles, resolve the warning and re-slice the STLs before printing.
 
 ## A2. Drawings, print files and tools
 
@@ -56,13 +74,13 @@ Extract the [print pack](../cad/print-rgbw.zip) into an empty folder and preserv
 
 ![Exploded CAD view of cap, lid, display, optics, circuit and base](../docs/photos/assembly.png)
 
-**Figure 1.** Annotated assembly. Green arrows show where parts fit. Orange lines indicate connections. Use A4 for the electrical pin assignments.
+**Figure 1.** Annotated assembly. Green arrows show where parts fit. Orange lines indicate connections. Use the [wiring guide](../docs/wiring.md) for the electrical pin assignments.
 
-Open `cad/OpenJuice_Assembly.scad` in OpenSCAD. Set `explosion` to 0 for the assembled view or 1 to separate the parts. The printable design is `cad/enclosure.scad` with `cad/optical_holder.scad` alongside. Select `part`, render and export STL after changes. See the [layout](../cad/enclosure_layout.png) and [PLA schedule](../cad/PLA_assembly.md).
+Open [`cad/OpenJuice_Assembly.scad`](../cad/OpenJuice_Assembly.scad) in OpenSCAD. Set `explosion` to 0 for the assembled view or 1 to separate the parts. The printable design is [`cad/enclosure.scad`](../cad/enclosure.scad) with [`cad/optical_holder.scad`](../cad/optical_holder.scad) alongside. Select `part`, render and export STL after changes. See the [layout](../cad/enclosure_layout.png) and [PLA schedule](../cad/PLA_assembly.md).
 
 ![Section through inlet, sample pocket and receiver](../cad/enclosure_path_section.png)
 
-**Figure A1.** Optical module in section. Light enters the 15 mm bore at left, crosses the vertical cuvette pocket and reaches the sensor board at right. The supplied lid matches the rotated installation in A3. Source drawing from `cad/enclosure_path_section.png`.
+**Figure A1.** [Optical section](../cad/enclosure_path_section.png) (report Fig. B.3, CERN-OHL-P-2.0). The inlet is at left in this view. The arrows show successive exposures through the 15 mm bore, centred 25 mm above the seat. LED heights are illustrative. For mounting, follow the [assembly model and instructions](../docs/assembly.md), with the RGB centre below the axis and white above.
 
 Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a pipette capable of 0.1 mL increments or a small graduated syringe and lint-free wipes available.
 
@@ -80,9 +98,9 @@ The largest footprint is 103 × 123 mm, small enough for many desktop FDM printe
 
 ## A3. Mechanical assembly
 
-<img src="../docs/photos/interior.jpeg" alt="Open enclosure with half-size breadboard, optical block and taped leads to the lid" width="650">
+<img src="photos/interior.png" alt="Labelled prototype with OLED lid at left, Nano and breadboard in the centre, and sensor, cuvette holder and LEDs at right" width="650">
 
-**Inside the prototype.** The lid and OLED lead are on the left. The Nano is on the half-size breadboard in the centre. The optical module on the right holds the AS7343 at one end and the LEDs at the other. Insulating tape secures the DuPont leads and shields the rear of the emitters to reduce stray light.
+**[Inside the prototype](photos/interior.png) (report Fig. B.4, CC BY 4.0).** USB is at the top of this photograph. The lid and OLED lead are on the left. The Nano is on the half-size breadboard in the centre. The optical module on the right holds the AS7343 at one end and the LEDs at the other. Insulating tape secures the DuPont leads and shields the rear of the emitters to reduce stray light.
 
 Leave USB disconnected. Use the joints in Table A2. Tighten by hand until each part just seats. Avoid loading the OLED glass.
 
@@ -99,7 +117,7 @@ The M labels follow the drawing and give nominal diameters. Use self-tapping scr
 
 1. Face the AS7343 towards the cuvette. Keep its Qwiic sockets either side of the receiver. Seat the board flush on all four posts and the tunnel rim. Connect the cable and shield the power indicator without covering the detector.
 2. Orient the 103 × 123 mm base with USB at left and the breadboard nearest you. Fit the sensor towards USB and the inlet at right. Seat the countersunk heads flush. Check that the pocket centre lies 43 mm from the left and 25 mm from the rear edge.
-3. Secure both LED bodies at the inlet. Insulate exposed leads separately, then tape over the backs without obstructing either lens. Aim both into the inlet parallel to the bore. The assembly model puts the RGB centre 3.25 mm below the axis and white 5.75 mm above, with both flange bases 11 mm from the inlet face. Record the actual offsets, immobilise the leads and block ambient light around the pair. These settings require verification with water and a known dilution.
+3. Secure both LED bodies at the inlet. Insulate exposed leads separately, then tape over the backs without obstructing either lens. Aim both into the inlet parallel to the bore. The [optical section](../cad/enclosure_path_section.png) illustrates exposures only. The [assembly model](../cad/OpenJuice_Assembly.scad) puts the RGB centre 3.25 mm below the axis and white 5.75 mm above, with both flange bases 11 mm from the inlet face. Record the actual offsets, immobilise the leads and block ambient light around the pair. These settings require verification with water and a known dilution.
 4. Seat the half-size breadboard in its guides with the Nano USB socket facing the 18 × 12 mm opening. Test the USB plug with the Nano at the board edge. Secure the DuPont bundles with insulating tape and leave slack for lifting the lid. Fit the display behind the lid window or blank the window with opaque material. Complete A4 and the initial checks in A5 before closing.
 5. Keep wires clear of the optical path, screws and pocket. Fit the lid and check the 19.8 mm locating lip of the small opaque cover in the 20.6 mm opening. Check that insertion leaves the cuvette upright and the cover seated.
 
@@ -109,21 +127,21 @@ The M labels follow the drawing and give nominal diameters. Use self-tapping scr
 
 **Leave room for movement.** Prepare **4.0 mL in a 4.5 mL cuvette** away from the instrument. The remaining 0.5 mL of headspace reduces the chance of liquid crossing the rim during handling. Cap the cell and wipe the outside dry before insertion.
 
-**Keep a secure grip.** The holder is shallower than the cuvette. With the opaque cover removed, the exposed upper sides give the operator room to pinch the cell between thumb and forefinger and lift it straight out. Check this fit with an empty cell before filling it. Grip above the optical windows to avoid fingerprints.
+**Check the grip before filling.** The nominal seat-to-lid height is 44.8 mm. A 45 mm cell body would project only 0.2 mm. With an empty capped cell, check clearance under the cover and practise lifting it straight out by the sides above the windows. If grip is insufficient, choose a taller compatible cell and recheck seating, cover clearance, alignment and calibration.
 
 **Keep small drips below the optics.** The [section drawing](../cad/enclosure_path_section.png) shows the LED and sensor facing each other across the raised optical path. The 15 mm bore is centred 25 mm above the solid PLA seat, so its lower edge is **17.5 mm above the floor**. Small drips can collect in the recessed pocket below the openings while the instrument stays upright.
 
-The pocket has no verified liquid seal. From the [CAD dimensions](../cad/enclosure.scad), the empty space below the bore is approximately 14.8 × 14.8 × 17.5 mm³ = **3.83 mL**. An inserted cuvette leaves less space. A full 4.0 mL spill can reach the optical openings, so follow the [spill response](troubleshooting.md#spill-response) before using the instrument again.
+The [PLA holder](../cad/enclosure.scad) has its own closed floor and screws to the enclosure base. No liquid seal has been verified. After any spill, follow the [spill response](troubleshooting.md#spill-response) before reuse.
 
 ## A4. Electrical assembly
 
-See the [open enclosure photograph](photos/interior.jpeg) for cable routing. Use the diagram below for continuity checks before applying power.
+Use the [labelled photograph](photos/interior.png) to locate the components and the [original photograph](photos/interior.jpeg) to trace the cables. Use the diagram below for continuity checks before applying power.
 
 Wire Figure A2 with power disconnected. Check the [Nano pinout](https://docs.arduino.cc/resources/pinouts/ABX00069-full-pinout.pdf), [SparkFun breakout](https://docs.sparkfun.com/SparkFun_Spectral_Sensor_Breakout_AS7343_Qwiic/hardware_overview/) and [2N3904 package drawing](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf) against the actual parts.
 
 ![Nano, I²C modules, active-low RGB branches and transistor-switched white LED](OpenJuice_Wiring.png)
 
-**Figure A2.** Shared 3.3 V supply, I²C bus and independent illumination circuits. D6 drives the white LED transistor. D9–D11 sink current for red, green and blue respectively. Project drawing from `docs/OpenJuice_Wiring.png` ([vector copy](OpenJuice_Wiring.svg)).
+**Figure A2.** Shared 3.3 V supply, I²C bus and independent illumination circuits. D6 drives the white LED transistor. D9–D11 sink current for red, green and blue respectively. [Editable SVG](OpenJuice_Wiring.svg) · [Full-size PNG](OpenJuice_Wiring.png) · [CERN-OHL-P-2.0](licensing.md).
 
 1. Connect Nano 3V3 to the positive rail and GND to the return. Check for split breadboard rails. Leave VUSB disconnected. Connect both modules to the same ground and 3.3 V supply, using VIN on the display. Join SDA to A4 and SCL to A5 on both modules. Keep the sensor's own illuminator off.
 2. Fit the 100 nF and 10 µF capacitors in parallel across the rails near the driver, electrolytic positive to 3.3 V. Connect 3.3 V through 200 Ω to the white anode, its cathode to the transistor collector and the emitter to ground. Connect D6 via 2.2 kΩ to the base and 10 kΩ from base to ground. D6 high enables white.
@@ -139,8 +157,8 @@ Wire Figure A2 with power disconnected. Check the [Nano pinout](https://docs.ard
 
 ### Upload and connect
 
-1. Install Arduino IDE and Arduino Mbed OS Nano Boards 4.6.0. Install SparkFun AS7343 1.0.0, SparkFun Toolkit 1.2.1, Adafruit GFX 2.0.0 and Adafruit SSD1306 2.5.18 with their dependencies. These are the recorded bench versions.
-2. Connect the Nano by USB. Check the rail is approximately 3.3 V. Select **Arduino Nano 33 BLE Sense Rev2** and its port. Upload `firmware/OpenJuice/OpenJuice.ino` and close Serial Monitor. The current sketch and dashboard use protocol 5 for OLED feedback. Use the paired [firmware](../firmware/OpenJuice/OpenJuice.ino) and [dashboard](../dashboard/openjuice.py).
+1. Install Arduino IDE and Arduino Mbed OS Nano Boards 4.6.0. Install SparkFun AS7343 1.0.0, SparkFun Toolkit 1.2.1, Adafruit BusIO 1.17.4, Adafruit GFX 2.0.0 and Adafruit SSD1306 2.5.18 with their dependencies. These are the recorded bench versions.
+2. Connect the Nano by USB. Check the rail is approximately 3.3 V. For the Sense Rev2, select **Arduino Nano 33 BLE** (`arduino:mbed_nano:nano33ble`) and its port. Upload `firmware/OpenJuice/OpenJuice.ino` and close Serial Monitor. The current sketch and dashboard use protocol 5 for OLED feedback. Use the paired [firmware](../firmware/OpenJuice/OpenJuice.ino) and [dashboard](../dashboard/openjuice.py).
 3. Install Python 3.12.4 with Tk. Run these PowerShell commands from the project root. Close the Tk test window before launching the dashboard.
 
 ```powershell
@@ -150,18 +168,20 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe dashboard/openjuice.py
 ```
 
+To check compilation without a device, run `arduino-cli compile --clean --fqbn arduino:mbed_nano:nano33ble firmware/OpenJuice` from the repository root with the same core and libraries installed.
+
 ### Check the first recording
 
-1. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Check the OLED connection message if fitted. Use a test CSV and the individual illumination settings to check that each source lights alone. Close the enclosure. Select **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Check a capture under stable and changing room light. Investigate dark counts before blanking.
+1. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Start a test file with **New CSV**. Choose fixed **1x** gain and **Apply**, then check each source separately. Close the enclosure and inspect dark counts under stable and changing room light. Restore **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Start a fresh file and [record a water blank](../docs/calibration.md) before using **Capture**. The study preset requires matching references.
 2. Confirm that each complete manual RGBW capture has one `capture_id`, four DARK and four final DATA rows plus intermediate PREVIEW rows. Each row contains 18 registers, exposure, light state and timing. Use the raw CSV for analysis. The companion `.scans.csv` summarises sample scans. **Demo** is synthetic.
 
 ### Acquisition panel
 
-![OpenJuice Acquisition tab showing the connection controls, four spectral plots and channel quality table](../docs/photos/acquisition.png)
+![OpenJuice Spectrophotometer acquisition tab showing the connection controls, four spectral plots and channel quality table](../docs/photos/acquisition.png)
 
 *Figure A3. Acquisition before connection. COM4 is an example. Maximise the window to see the illumination, plot and export controls at the right.*
 
-For a first measurement, connect the instrument, apply the study settings, start a new file and take the water blank described in A6. Wait for **Blanks 4/4** before measuring the sample. The four plots show the response under each light source. The horizontal axis gives the sensor band centre in nanometres.
+For a first measurement, connect the instrument, apply the study settings, start a new file and take the water blank described in [A6](../docs/calibration.md). Wait for **Blanks: 4/4** before measuring the sample. The four plots show the response under each light source. The horizontal axis gives the sensor band centre in nanometres.
 
 | Control | How to use it |
 |---|---|
@@ -214,11 +234,11 @@ Stop **Live** and **Auto detect**. Choose **Sequential RGBW** → **RGB 8x / W 1
 
 ### 3. Check the blank before accepting samples
 
-Leave the water cell in place. Change **Sample ID** to `water-fixed` and press **Capture** five times, waiting for each scan to finish. Remove and reinsert the cell in the same orientation. Repeat five captures as `water-reseated`. Use these independent readings to test the blank.
+Leave the water cell in place. Change **Sample ID** to `water-fixed` and press **Capture** five times, waiting for each scan to finish. For `water-reseated`, remove and reinsert the cell in the same orientation **before each of five further captures**. Replace the cover each time. Both sets share a blank. Apply the mean and variation tests to each core channel in each set, and inspect all 18 registers per source for dark counts and clipping.
 
 | Check | Acceptance guide | If it fails |
 |---|---|---|
-| Mean water transmittance per band in each set | 0.95–1.05 | Check orientation, fill height and fingerprints. Reblank. |
+| Mean water transmittance per core channel in each set | 0.95–1.05 | Check orientation, fill height and fingerprints. Reblank. |
 | Variation within each five-scan set | 100 × sample standard deviation of T / mean T below 5% | Check for movement, bubbles and loose LEDs. |
 | Water signal | Aim below 18,000 counts (90% of full scale) | Check gain and alignment. A changed exposure requires recalibration. |
 | Final dark and light registers | Study requires zero dark counts and all counts in 0–19,599 | Inspect shielding and clipping. Keep the original file. |
@@ -228,13 +248,19 @@ The first three rows are commissioning targets. The last two describe the study 
 
 For each source and band, subtract the paired dark count from the illuminated count. Divide the corrected sample by the mean corrected water signal to get transmittance **T**. Apparent absorbance is **−log₁₀(T)**. For example, 500 corrected counts against 1,000 for water gives T = 0.500 and absorbance = 0.301. Retain T above 1 for diagnosis. A zero signal has no finite absorbance.
 
+### Readiness checks for a replica
+
+Check the covered empty holder against the [trigger profile](troubleshooting.md). Use manual capture if it fails. If only the reseated water checks fail, inspect orientation, play and depth. Correct the cause, take a new blank and repeat both sets.
+
+For each prediction method, test fresh 10%, 50% and 100% samples of each drink using the recipe below. Choose a tolerance in advance. One stringent screen requires the correct drink and an error within ±10 percentage points for every sample. Record every insertion, including missed triggers as failures, along with batch, nominal fraction, estimate, signed error, blank ID, raw file and model version. Withhold results after a failure, investigate and repeat with fresh controls. Retain failed records and corrective actions. Repeat commissioning after changing the optics, cell or model.
+
 ### 4. Prepare and measure known dilutions
 
 <img src="photos/samples.jpeg" width="460" alt="Rack of rectangular cuvettes arranged by dilution and juice on 12 December">
 
 *Sample rack used on 12 December 2026. The offline study covers blackcurrant, orange and pineapple. Use the recorded sample IDs to identify the analysed series.*
 
-Use **Sainsbury’s orange juice, Sainsbury’s pineapple juice or Sainsbury’s blackcurrant drink** directly from the carton as the stock. Use a pipette that can dispense 0.1 mL increments for accuracy. A small syringe with 0.1 mL graduations is an alternative. The nominal concentration is 100 × stock volume / 4.0 mL. A 100% blackcurrant sample contains undiluted packaged drink.
+Use **Sainsbury’s orange juice, Sainsbury’s pineapple juice or Sainsbury’s blackcurrant drink** directly from the carton as the stock. Use a calibrated pipette for the scheduled volumes. Verify delivered volumes, including multiple draws. The original study used a 2.5 mL syringe on 8 December and a P1000 on 11 and 12 December. Their delivery tolerances were unverified. The nominal concentration is 100 × stock volume / 4.0 mL. A 100% blackcurrant sample contains undiluted packaged drink.
 
 | Stock (% v/v) | Packaged drink (mL) | DI water (mL) |
 |---:|---:|---:|
@@ -254,7 +280,7 @@ For **40% orange**, combine 1.6 mL of orange juice with 2.4 mL of DI water. At *
 
 1. Label each 4.5 mL cuvette on a non-optical face. Record the product, batch, preparation ID, volumes and date. Use separate tips for water and each stock to prevent carry-over.
 2. Working away from the instrument, dispense the two volumes directly into the cuvette for a total of **4.0 mL**. Cap and mix gently. Remove bubbles and wipe the outside dry. Keep the mixing-to-reading interval consistent and reserve independent preparations and days for testing.
-3. Open a new measurement CSV and **repeat step 2** to put the matching blank in that file. Check a known dilution before measuring unknowns.
+3. Open a new measurement CSV and record a fresh water blank of at least five scans in that file. Check a known dilution before measuring unknowns.
 4. Enter a unique **Sample ID**, insert the clean, dry, filled cell and replace the light cover. Select **Capture** for one scan or **Repeat 10** for ten. Leave the cell still until completion.
 5. Check water every ten sample captures and at the end. If T drifts by more than 5% from unity, flag the interval, investigate and reblank before repeating affected samples. Reblank after changing settings, disturbing optics, reconnecting or opening a new file.
 6. Preserve the original CSV. For prediction, make a copy with juice captures and their linked blank rows. Exclude water checks and other control samples from that copy. Keep repeated scans from one preparation together.
@@ -263,7 +289,7 @@ For **40% orange**, combine 1.6 mL of orange juice with 2.4 mL of DI water. At *
 
 <img src="photos/reference.jpeg" width="460" alt="Evolution 220 and computer showing reference spectra alongside the cuvette rack">
 
-*Laboratory reference setup. The Evolution 220 recorded spectra for comparison with OpenJuice.*
+*Laboratory reference setup. The Evolution 220 recorded spectra for comparison with the OpenJuice Spectrophotometer.*
 
 We compared only **orange juice, pineapple juice and blackcurrant drink**. Apple juice appears in the laboratory photograph but was never used in the experiment or the model. Match the three products by their recorded sample IDs and dilution levels rather than the position of cartons in the photograph.
 
@@ -287,14 +313,15 @@ Check the predicted type, estimated percentage and nearest level. The example sh
 
 *The cover was removed to show white light passing through the blackcurrant sample. Replace it before taking any measurement. Discard readings made with the cover off.*
 
-**Before starting**, use the computer configured in A5. Prepare each cell away from the instrument. Fill only to **4.0 mL** in a 4.5 mL cell. Leave 0.5 mL of headspace, cap the cell and wipe it dry. A 30% result means 30 mL of stock per 100 mL of final mixture.
+**Before starting**, use the computer configured in the [setup guide](../dashboard/README.md). Use only blackcurrant drink, orange juice or pineapple juice at 10–100% stock. Never drink a test sample. Prepare each cell away from the instrument. Fill only to **4.0 mL** in a 4.5 mL cell. Leave 0.5 mL of headspace, cap the cell and wipe it dry. A 30% result means 30 mL of stock per 100 mL of final mixture.
 
-1. Put the instrument on a dry, level bench. Plug it into the computer and open OpenJuice. Check **Connect**. Start **New CSV**, keep the settings supplied by the engineer and stop **Live**.
+1. Put the instrument on a dry, level bench. Plug it into the computer and open the OpenJuice Spectrophotometer dashboard. Check **Connect**. Start **New CSV**, stop **Live** and check **Sequential RGBW**, **RGB 8x / W 1x** and **55.6 ms**.
 2. Fill the clear cell to its 4.0 mL line with the supplied DI water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.
 3. For an immediate estimate, select **Auto detect**. Remove the small cover. Pinch the exposed upper sides of the cell between thumb and forefinger and lift straight up. Wait for **Empty detected**. Fit a dry, capped sample cell and replace the cover. Keep still through the three-second settling period and three scans until the sound. Read the juice name and estimated percentage on the computer or display. Only use the three calibrated juices. The reading gives no information about freshness or fitness to drink.
-4. For a known test, enter the true juice, percentage and preparation ID. Choose **Store result**, including for a wrong prediction. For an unknown, record the display separately and use **Discard** to avoid inventing a true label. Stored tests appear under **Results** and in `openjuice_data/detection_results`. Wait for the empty prompt between samples.
-5. To save raw measurements for the report model, stop detection and allow the current exposure to finish. Enter the sample ID, then press **Repeat 10**. Keep the cell still until the sound. **Capture** saves one scan. Automatic estimates use a separate history and do not populate this file. Give the raw CSV to the analyst for A6.
-6. Press **Stop**, disconnect, unplug USB and remove the cell. Clean the cell away from the instrument. Keep liquids out of the enclosure. It has no verified liquid seal.
+4. If nothing appears after one minute, stop detection. Check the cover and seating. Restart detection and retry once from the empty prompt. If that fails, log “no automatic result”, stop detection and save a manual scan for the analyst. See [troubleshooting](troubleshooting.md). Ask the analyst to check any “range limit” message.
+5. For a known test, enter the true juice, percentage and preparation ID. Choose **Store result**, including for a wrong prediction. For an unknown, record the display separately and use **Discard** to avoid inventing a true label. Stored tests appear under **Results** and in `openjuice_data/detection_results`. Wait for the empty prompt between samples.
+6. To save raw measurements for the report model, stop detection and allow the current exposure to finish. Enter the sample ID, then press **Repeat 10**. Keep the cell still until the sound. **Capture** saves one scan. Automatic estimates use a separate history and do not populate this file. Give the raw CSV to the analyst for A6.
+7. Press **Stop**, disconnect, unplug USB and remove the cell. Clean the cell away from the instrument. Keep liquids out of the enclosure. It has no verified liquid seal.
 
 **If liquid spills**, stop and keep the device upright. Disconnect USB from a dry point if safe. Follow the [spill response](troubleshooting.md#spill-response) before cleaning or reconnecting.
 
@@ -306,6 +333,8 @@ Use Table A3 before accepting a reading. Make wiring changes only with USB disco
 
 | Symptom | Check and corrective action |
 |---|---|
+| Python or import error | Run from the project root. If `py` is missing, substitute the path to Python 3.12. Install `requirements-study.txt` using the same virtual environment as the dashboard. Test Tk with `python -m tkinter` on a desktop. |
+| Capture requests a blank | Check the selected gain, exposure and file. Repeat the [water blank](calibration.md) after applying settings or starting a new file. Wait for **Blanks: 4/4** in RGBW mode. |
 | No PC connection | Use a data cable, close Serial Monitor, refresh the port and reselect the Nano. Check the paired sketch and dashboard. |
 | No sensor or blank display | Check 3.3 V, common ground, A4/A5 and cable orientation. An I²C scan should find the sensor at 0x39 and the display at 0x3C or 0x3D. Reload the measurement sketch after a scanner sketch. |
 | A colour is absent or swapped | Check common anode, individual resistors and D9–D11 mapping. For white, check D6, LED polarity, transistor pin order and base resistors. Test each source separately. |
@@ -335,6 +364,14 @@ Run the [13 dashboard tests](reproduce.md) without connecting hardware. They cov
 
 ## A9. Licensing and attribution
 
-The project is private. Under `docs/licensing.md`, the proposed terms are CERN-OHL-P-2.0 for original CAD, STL files, circuitry, hardware drawings and hardware documentation, and MIT for firmware, dashboard and software documentation. The full texts are in `LICENSES/CERN-OHL-P-2.0.txt` and `LICENSES/MIT.txt`. Author approval remains outstanding. Inclusion of the texts alone grants no project release. See [licence texts and dependency notices](licensing.md). Confirm rights separately for study code, measurements and photographs before distribution.
+The OpenJuice Spectrophotometer repository is public. See the [licensing and attribution guide](licensing.md) for the complete scope, credits and exclusions.
+
+| Original material | Licence |
+|---|---|
+| Software and scripts | [MIT](../LICENSES/MIT.txt) |
+| Hardware designs and engineering drawings, including the optical section in report Fig. B.3 | [CERN-OHL-P-2.0](../LICENSES/CERN-OHL-P-2.0.txt) |
+| Project documentation, photographs including report Fig. B.4, and experimental data | [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) |
+
+Copyright © 2026 Xiangyi Grace Tan. The coursework report and its typesetting source are reserved. The two figures retain their respective licences when reproduced in the report.
 
 Retain copyright and licence notices and the hardware source location on authorised redistribution. The Arduino core, SparkFun libraries, Adafruit libraries and Python dependencies retain their upstream terms. Manufacturer documents retain their owners’ rights. The [IO Rodeo Open Colorimeter](https://github.com/iorodeo/open_colorimeter) is a design reference.

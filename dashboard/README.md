@@ -8,8 +8,8 @@
 
 ### Upload and connect
 
-1. Install Arduino IDE and Arduino Mbed OS Nano Boards 4.6.0. Install SparkFun AS7343 1.0.0, SparkFun Toolkit 1.2.1, Adafruit GFX 2.0.0 and Adafruit SSD1306 2.5.18 with their dependencies. These are the recorded bench versions.
-2. Connect the Nano by USB. Check the rail is approximately 3.3 V. Select **Arduino Nano 33 BLE Sense Rev2** and its port. Upload `firmware/OpenJuice/OpenJuice.ino` and close Serial Monitor. The current sketch and dashboard use protocol 5 for OLED feedback. Use the paired [firmware](../firmware/OpenJuice/OpenJuice.ino) and [dashboard](../dashboard/openjuice.py).
+1. Install Arduino IDE and Arduino Mbed OS Nano Boards 4.6.0. Install SparkFun AS7343 1.0.0, SparkFun Toolkit 1.2.1, Adafruit BusIO 1.17.4, Adafruit GFX 2.0.0 and Adafruit SSD1306 2.5.18 with their dependencies. These are the recorded bench versions.
+2. Connect the Nano by USB. Check the rail is approximately 3.3 V. For the Sense Rev2, select **Arduino Nano 33 BLE** (`arduino:mbed_nano:nano33ble`) and its port. Upload `firmware/OpenJuice/OpenJuice.ino` and close Serial Monitor. The current sketch and dashboard use protocol 5 for OLED feedback. Use the paired [firmware](../firmware/OpenJuice/OpenJuice.ino) and [dashboard](../dashboard/openjuice.py).
 3. Install Python 3.12.4 with Tk. Run these PowerShell commands from the project root. Close the Tk test window before launching the dashboard.
 
 ```powershell
@@ -19,18 +19,20 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe dashboard/openjuice.py
 ```
 
+To check compilation without a device, run `arduino-cli compile --clean --fqbn arduino:mbed_nano:nano33ble firmware/OpenJuice` from the repository root with the same core and libraries installed.
+
 ### Check the first recording
 
-1. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Check the OLED connection message if fitted. Use a test CSV and the individual illumination settings to check that each source lights alone. Close the enclosure. Select **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Check a capture under stable and changing room light. Investigate dark counts before blanking.
+1. Select **Refresh**, the Nano port and **Connect** if automatic connection fails. Start a test file with **New CSV**. Choose fixed **1x** gain and **Apply**, then check each source separately. Close the enclosure and inspect dark counts under stable and changing room light. Restore **Sequential RGBW**, **RGB 8x / W 1x**, **55.6 ms** and **Apply**. Start a fresh file and [record a water blank](../docs/calibration.md) before using **Capture**. The study preset requires matching references.
 2. Confirm that each complete manual RGBW capture has one `capture_id`, four DARK and four final DATA rows plus intermediate PREVIEW rows. Each row contains 18 registers, exposure, light state and timing. Use the raw CSV for analysis. The companion `.scans.csv` summarises sample scans. **Demo** is synthetic.
 
 ### Acquisition panel
 
-![OpenJuice Acquisition tab showing the connection controls, four spectral plots and channel quality table](../docs/photos/acquisition.png)
+![OpenJuice Spectrophotometer acquisition tab showing the connection controls, four spectral plots and channel quality table](../docs/photos/acquisition.png)
 
 *Figure A3. Acquisition before connection. COM4 is an example. Maximise the window to see the illumination, plot and export controls at the right.*
 
-For a first measurement, connect the instrument, apply the study settings, start a new file and take the water blank described in A6. Wait for **Blanks 4/4** before measuring the sample. The four plots show the response under each light source. The horizontal axis gives the sensor band centre in nanometres.
+For a first measurement, connect the instrument, apply the study settings, start a new file and take the water blank described in [A6](../docs/calibration.md). Wait for **Blanks: 4/4** before measuring the sample. The four plots show the response under each light source. The horizontal axis gives the sensor band centre in nanometres.
 
 | Control | How to use it |
 |---|---|

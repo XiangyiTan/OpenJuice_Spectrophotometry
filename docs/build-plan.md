@@ -1,5 +1,7 @@
 # Build and evaluation plan
 
+> **Historical planning notes.** The proposed samples, dimensions and purchase request predate the final RGBW build. Use the [current manual](manual.md), [cost estimate](bom.md) and [measured results](performance-report.md).
+
 ## Before data collection
 
 - [x] Confirm the Nano 33 BLE Sense Rev2 and USB data cable.

@@ -1,4 +1,4 @@
-# OpenJuice PLA assembly
+# OpenJuice Spectrophotometer PLA assembly
 
 The supplied lid fits the optical module rotated 180° with the sensor towards the USB wall and the LED towards the opposite wall. Viewed from above with USB on the left and the breadboard nearest you, the cuvette opening centre is 43 mm from the left outside edge and 25 mm from the rear outside edge. Reuse the small cap. For the original orientation set `optics_rotated = false` in enclosure.scad and export the lid again.
 
