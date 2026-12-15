@@ -1,35 +1,21 @@
-# Mechanical enclosure
+# Drawings, print files and tools
 
-Download the [complete printable pack](enclosure_print_pack.zip). It contains eight STL exports, both OpenSCAD sources, dimensions, screw schedule and CAD renders.
+Extract the [print pack](../cad/print-rgbw.zip) into an empty folder and preserve its directory structure.
 
-![Enclosure layout](enclosure_layout.png)
+![Exploded CAD view of cap, lid, display, optics, circuit and base](../cad/OpenJuice_Exploded.png)
 
-- [enclosure.scad](enclosure.scad) — case, lid, optics, mount, cap and test coupons.
-- [optical_holder.scad](optical_holder.scad) — LED cartridge geometry.
-- [Dimensions and PLA screw schedule](PLA_assembly.md).
+**Figure 1.** Exploded assembly. Use Table A2 for sensor screw length.
 
-| Parameter | CAD nominal |
-| --- | --- |
-| Case footprint | 103 × 123 mm |
-| Breadboard envelope | 83 × 55 mm |
-| Cuvette pocket | 14.8 × 14.8 mm |
-| Circular aperture | 10 mm |
-| Beam centre | 25 mm above seat |
-| LED insert bores | 5.6 / 10.6 mm |
-| USB opening | 18 × 12 mm |
-| Wall / floor / lid | 2.4 / 3 / 2.8 mm |
+Open `cad/OpenJuice_Assembly.scad` in OpenSCAD. Set `explosion` to 0 for the assembled view or 1 to separate the parts. The printable design is `cad/enclosure.scad` with `cad/optical_holder.scad` alongside. Select `part`, render and export STL after changes. See the [layout](../cad/enclosure_layout.png) and [PLA schedule](../cad/PLA_assembly.md).
 
-The white and RGB inserts share an optical axis. The receiver funnel seats against the sensor board. Cuvette optical path length is distinct from the outer body dimensions. Record real printed measurements, material, slicer settings and any fit adjustments.
+![Section through inlet, sample pocket and receiver](../cad/enclosure_path_section.png)
 
-![Optical path section](enclosure_path_section.png)
+**Figure A1.** Optical module in section. Light enters the 15 mm bore at left, crosses the vertical cuvette pocket and reaches the sensor board at right. The supplied lid matches the rotated installation in A3. Source drawing from `cad/enclosure_path_section.png`.
 
-![Sensor mounting detail](enclosure_sensor_detail.png)
+Use a filament printer, slicer, opaque PLA, callipers, deburring tool, matching hand drivers, wire cutters, stripper, multimeter with diode mode and, if fitting headers, soldering equipment. Have a computer with a data USB port, a clean pipette or volumetric glassware and lint-free wipes available.
 
-## Required tools and fabrication
+1. Slice in millimetres at 100% scale. First print `pilot_test.stl` and `cuvette_fit.stl` from `cad/enclosure_parts`. Check the 14.8 mm square pocket with the actual cuvette. It must seat fully and withdraw without force. Check screws in the test piece. Increase `pilot_ratio` from 0.88 if the plastic splits or reduce it if the threads slip. Retest after any adjustment.
+2. Print `base.stl`, `lid.stl`, `optics.stl` and `cap.stl` from that directory. Place the base floor, lid exterior and optical feet flat on the bed. Clear the bore and blind holes of support material. Inspect for light leaks and record print settings and material mass.
+3. Reserve `rgb_insert.stl` and `white_insert.stl` for separate single-source trials. Each occupies the same inlet. The dual-source drawing specifies estimated positions but supplies no dedicated twin fixture.
 
-- OpenSCAD (for editable models), slicer and FDM printer; opaque PLA.
-- Callipers, deburring tool, screwdriver compatible with the fasteners, DMM, breadboard and wire cutters; soldering iron and heat-shrink if repairing leads.
-
-Extract the ZIP, inspect the STLs in the slicer in millimetres, and print the fit/pilot coupons first. Measure the real cuvette and fasteners against the [dimension and screw schedule](PLA_assembly.md). Use opaque material and initially consider 0.2 mm layers, three walls and 20% infill; these are suggested starting settings, not recorded as-built parameters. Follow the printer's PLA settings and inspect light transmission through the printed walls. For modifications open the relevant SCAD file in OpenSCAD, select the appropriate part using its part parameter, render and export STL. Keep the optical axis consistent between parts.
-
-Record printer, material, slicer version, layer height, wall count, infill, print orientation, actual dimensions and subsequent modifications. The physical print exists; final fit and these records are pending. Continue with [assembly](../docs/assembly.md).
+[Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

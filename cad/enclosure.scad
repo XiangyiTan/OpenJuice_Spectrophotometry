@@ -10,7 +10,8 @@ cuvette_h = 55;
 // Revised from feedback on the printed 10.8 mm pocket, independent of body estimate.
 pocket_x = 14.8;
 pocket_y = 14.8;
-beam_d = 10;
+beam_d = 15; // LED socket, cuvette walls and receiver inlet
+cartridge_d = beam_d - 0.7; // 0.35 mm radial PLA clearance
 beam_height = 25; // above cuvette seat
 wall = 2.4;
 floor_t = 3;
@@ -26,7 +27,11 @@ case_l = max(103,board_x+breadboard_l+17);
 usb_w = 18;
 usb_h = 12;
 usb_axis = 9+3+1.6+1.4; // above inner floor: board, header gap, PCB, port half-height
-optic_x = 48;
+optics_rotated = true; // 180 degrees about the centre of the mounting screws
+mount_offsets = [-15,10];
+mount_mid_x = (mount_offsets[0]+mount_offsets[1])/2;
+base_reference_x = 48;
+optic_x = base_reference_x + (optics_rotated ? 2*mount_mid_x : 0);
 optic_y = board_y+breadboard_w+31;
 case_w = optic_y+25;
 seat = 3; // local to optics, on the inner floor
@@ -47,7 +52,7 @@ module at_lid_screws() {
     for(x=[7,case_l-7],y=[7,case_w-7]) translate([x,y,0]) children();
 }
 module at_optic_screws() {
-    for(x=[-15,10],y=[-16,16]) translate([x,y,0]) children();
+    for(x=mount_offsets,y=[-16,16]) translate([x,y,0]) children();
 }
 module along_x(x,y,z,d,l) {
     translate([x,y,z]) rotate([0,90,0]) cylinder(d=d,h=l);
@@ -76,7 +81,7 @@ module base() {
         }
         at_lid_screws() translate([0,0,rim_z-10]) cylinder(d=3*pilot_ratio,h=11);
         // 90-degree flat heads seat flush. Drive from below into the optics feet.
-        translate([optic_x,optic_y,0]) at_optic_screws() {
+        translate([base_reference_x,optic_y,0]) at_optic_screws() {
             translate([0,0,-eps]) cylinder(d1=6.4+2*eps,d2=m3_clearance,
                                          h=(6.4-m3_clearance)/2+eps);
             cylinder(d=m3_clearance,h=floor_t+eps);
@@ -87,17 +92,39 @@ module mirror_if(i,j) {scale([i==1?-1:1,j==1?-1:1,1]) children();}
 pcb_x = sensor_face+pcb_gap;
 exit_x = sleeve_x/2;
 // Qwiic connectors at the lateral edges; header and transistor row above/below.
-// Both ends of the funnel are centred on the package. All dimensions in mm.
+// The terminal section fits between the two Qwiic connector footprints.
+// Loft the inside and outside together to keep an unbroken wall on both sides.
 mouth_w = 12.3;
 mouth_h = 15.4;
-mouth_wall = 0.7;
-module section_at(x,w,h) {
-    translate([x,-w/2,beam-h/2]) cube([eps,w,h]);
-}
-module receiver_shell() {
+neck_l = 4.3;
+receiver_wall = 2;
+rib_setback = 2; // leave the PCB components clear behind the screw pads
+module receiver_profile(outer) {
+    rim = outer ? receiver_wall : 0;
+    w = mouth_w+2*rim;
+    h = mouth_h+2*rim;
     hull() {
-        section_at(exit_x-eps,beam_d+3,beam_d+3);
-        section_at(pcb_x-eps,mouth_w+2*mouth_wall,mouth_h+2*mouth_wall);
+        along_x(exit_x-eps,0,beam,beam_d+2*rim,eps);
+        translate([pcb_x-neck_l-eps,-w/2,beam-h/2]) cube([eps,w,h]);
+    }
+    // Keep the narrow locating rim between the Qwiic connector footprints.
+    lip = outer ? 0.7 : 0;
+    translate([pcb_x-neck_l-eps,-mouth_w/2-lip,beam-mouth_h/2-lip])
+        cube([neck_l+eps+(outer ? 0 : eps),mouth_w+2*lip,mouth_h+2*lip]);
+}
+module receiver_mounts() {
+    // Each web overlaps a rail, its screw post and both adjacent tunnel walls.
+    start = sensor_face-2;
+    depth = pcb_x-rib_setback-start;
+    for (sy=[-1,1], sz=[-1,1]) {
+        y = sy*10.16;
+        z = beam+sz*10.16;
+        along_x(sensor_face-eps,y,z,6,pcb_gap+eps);
+        hull() {
+            along_x(start,y,z,6,depth);
+            translate([start+depth/2,sy*mouth_w/2,beam+sz*mouth_h/2])
+                cube([depth,3.6,3.6],center=true);
+        }
     }
 }
 module optics() {
@@ -112,19 +139,13 @@ module optics() {
             // Side rails carry the four fasteners outside the divergent walls.
             for(y=[-10.16,10.16])
                 translate([sensor_face-4,y-3,0]) cube([4,6,beam+13.16]);
-            receiver_shell();
-            for(y=[-10.16,10.16],dz=[-10.16,10.16])
-                along_x(sensor_face-eps,y,beam+dz,6,pcb_gap+eps);
+            receiver_profile(true);
+            receiver_mounts();
         }
         translate([-pocket_x/2,-pocket_y/2,seat])
             cube([pocket_x,pocket_y,tube_top]);
-        along_x(socket_face-eps,0,beam,15.7,16.4+eps);
         along_x(socket_face-eps,0,beam,beam_d,exit_x-socket_face+eps);
-        // Circular cuvette exit transitions continuously to the PCB-sized mouth.
-        hull() {
-            along_x(exit_x-eps,0,beam,beam_d,eps);
-            section_at(pcb_x,mouth_w,mouth_h);
-        }
+        receiver_profile(false);
         for(y=[-10.16,10.16],dz=[-10.16,10.16])
             along_x(sensor_face-3,y,beam+dz,2.5*pilot_ratio,3+pcb_gap+2*eps);
         at_optic_screws() translate([0,0,-eps]) cylinder(d=3*pilot_ratio,h=7+eps);
@@ -169,9 +190,9 @@ module sensor_board(x) {
 }
 module assembled(closed) {
     color("SlateGray") base();
-    translate([optic_x,optic_y,floor_t]) {
+    translate([optic_x,optic_y,floor_t]) rotate([0,0,optics_rotated ? 180 : 0]) {
         color("DimGray") optics();
-        color("DarkOrange") translate([socket_face-2,0,beam]) rotate([0,90,0]) insert(10,beam_d);
+        color("DarkOrange") translate([socket_face-2,0,beam]) rotate([0,90,0]) insert(10,beam_d,cartridge_d);
         // Reference envelopes only, never exported as printable parts.
         %translate([-cuvette_w/2,-cuvette_d/2,seat]) cube([cuvette_w,cuvette_d,cuvette_h]);
         sensor_board(sensor_face+pcb_gap);
@@ -182,6 +203,7 @@ module assembled(closed) {
         translate([optic_x,optic_y,rim_z+lid_t]) cap();
     }
 }
+if (is_undef($assembly_only)) {
 if(part=="open" || part=="closed") assembled(part=="closed");
 if(part=="layout") {
     assembled(false);
@@ -204,8 +226,8 @@ if(part=="base") base();
 if(part=="optics") optics();
 if(part=="lid") translate([0,case_w,lid_t]) rotate([180,0,0]) panel();
 if(part=="cap") translate([0,0,cap_depth+2]) rotate([180,0,0]) cap();
-if(part=="rgb_insert") insert(10,beam_d);
-if(part=="white_insert") insert(5,beam_d);
+if(part=="rgb_insert") insert(10,beam_d,cartridge_d);
+if(part=="white_insert") insert(5,beam_d,cartridge_d);
 if(part=="cuvette_fit") difference() {
     cube([sleeve_x,sleeve_y,6]);
     translate([2.5,2.5,-eps]) cube([pocket_x,pocket_y,6+2*eps]);
@@ -217,4 +239,5 @@ if(part=="pilot_test") difference() {
     for(pair=[[5,2,4.6],[14,3,10]])
         translate([pair[0],4.5,11-pair[2]]) cylinder(d=pair[1]*pilot_ratio,h=pair[2]+eps);
     along_x(21,4.5,5.5,2.5*pilot_ratio,9+eps);
+}
 }

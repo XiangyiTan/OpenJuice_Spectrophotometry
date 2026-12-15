@@ -1,13 +1,13 @@
 # Bill of materials
 
-The following parts are sufficient to build one OpenJuice instrument. Quantities are for a single device, not a purchasing pack. Choose either the RGB or white illumination configuration, or build both for comparison. An OLED display is optional because the desktop dashboard provides all essential controls and measurements.
+Fit **both sources** for sequential RGBW. See the [cost reconciliation and unpriced items](manual.md#a1-materials-and-expenditure). Add opaque PLA, a rigid insulating LED restraint, header pins if needed, insulation and light shielding to the parts below.
 
 | Component | Part number / specification | Qty | Requirement | Supplier / documentation | Unit cost (GBP, ex VAT) |
 | --- | --- | ---: | --- | --- | ---: |
 | Microcontroller | Arduino Nano 33 BLE Sense Rev2 | 1 | Essential | [Arduino documentation](https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/) | Varies |
 | Multispectral sensor | SparkFun AS7343, SEN-23220 | 1 | Essential | [DigiKey](https://www.digikey.co.uk/en/products/detail/sparkfun-electronics/SEN-23220/26769973) | £16.53 |
-| RGB LED | Four-pin common-anode RGB LED, nominal Ø10 mm | 1 | Essential for RGB mode | Electronics supplier / equivalent | Varies |
-| White LED | Cree C503B-WAN-CBBDB152, Ø5 mm | 1 | Optional alternative illumination | [DigiKey](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | £0.24 |
+| RGB LED | Four-pin common-anode RGB LED, nominal Ø10 mm | 1 | Required for RGBW | Electronics supplier / equivalent | Varies |
+| White LED | Cree C503B-WAN-CBBDB152, Ø5 mm | 1 | Required for RGBW | [DigiKey](https://www.digikey.co.uk/en/products/detail/cree-led/C503B-WAN-CBBDB152/21728379) | £0.24 |
 | NPN transistor | onsemi 2N3904BU | 1 | Required for white LED | [DigiKey](https://www.digikey.co.uk/en/products/detail/onsemi/2N3904BU/1413) | £0.21 |
 | Resistor | 200 Ω, ¼ W | 1 | Required for white LED | Generic | Varies |
 | Resistor | 2.2 kΩ, ¼ W | 1 | Required for white LED | Generic | Varies |
@@ -30,7 +30,7 @@ Prices are indicative historical DigiKey UK unit prices (November 2026), excludi
 
 ## Build notes
 
-- **Illumination:** use either the RGB LED with three independent current-limiting resistors or the white LED with its transistor driver. For the RGB branches, 400 Ω can also be made from two 200 Ω resistors in series per branch. The original RGB LED is unmarked; verify the common-anode configuration and colour mapping before use. Different LED spectra require a new optical calibration.
+- **Illumination:** use the RGB LED with three independent current-limiting resistors and the white LED with its transistor driver. For the RGB branches, 400 Ω can also be made from two 200 Ω resistors in series per branch. The original RGB LED is unmarked; verify the common-anode configuration and colour mapping before use. Different LED spectra require a new optical calibration.
 - **Connections:** the sensor and optional OLED operate on the same 3.3 V I²C bus. Qwiic cables are not mandatory if equivalent connections are made through the labelled breakout pads or suitable connectors. No level shifter, tactile switch or external power supply is required. A push button could be added as an optional future control, but is not supported by the present firmware.
 - **Enclosure:** print the parts in [the CAD pack](../cad/README.md), preferably with opaque black PLA to minimise ambient light and internal reflections. Use the same optical geometry and verify dark leakage before calibration. Cover the unused display aperture if omitting the OLED. See the [fastener schedule](../cad/PLA_assembly.md) for head sizes and pilot dimensions.
 - **Measurement materials:** clean cuvettes, water and juice samples are needed for calibration and measurements. Follow the [calibration guide](calibration.md) for sample preparation and handling.

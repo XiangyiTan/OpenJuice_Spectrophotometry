@@ -1,35 +1,29 @@
-# Coursework readiness — 4 December 2026
+# Build record and submission checks
 
-Deadline: **Wednesday 16 December 2026 at 16:00 UK time**. Submit technical report (maximum 2,000 words excluding appendices) on Moodle, with complete documentation appended and timestamped repository links for CAD/code.
+The study was replayed from saved files. Physical checks below require evidence from the actual unit. Leave fields open until measured.
 
-| Requirement | Status | Remaining evidence |
-| --- | --- | --- |
-| Electronics | Bench demonstrated | Final assembled wiring and resistor values |
-| Cuvette holder, case, cap | Printed; CAD available | Fit, alignment, light rejection, spill checks |
-| Firmware and dashboard | Implemented; bench tested | Actual CSV and screenshots from assembled device |
-| Costed BOM | Draft | Actual invoice, print and screw costs, budget check |
-| CAD and assembly | Source and print pack, instructions | Print settings and physical assembly photos |
-| Wiring diagram | Pin-level guide | Verify as-built; physical wiring photo |
-| Calibration and operation | Separate calibration and user guides drafted | Execute and record real calibration |
-| Troubleshooting | Draft guide | Confirm relevant failures experimentally |
-| Licensing | Proposed | Full proposed texts and attribution included; confirm and activate licence notices |
+| Item | Record from the build |
+|---|---|
+| Illuminators | [RGB manufacturer and part if known, measured R/G/B resistors, clamp or adhesive, lens offsets, standoff and how measured] |
+| Mechanical fit | [Sensor screw length, cuvette model, external size, path length, fill line, orientation mark and any shims] |
+| Print | [Printer, nozzle, material, layer height, walls, infill, supports, orientation, mass and failures] |
+| Expenses | [Approved suppliers, invoice or stores charges for unpriced lines, actual total and balance against £75] |
+| Commissioning | [Date, build ID, empty counts, five water checks before and after reinsertion, drift, known dilution, observed estimate and file IDs] |
+| Operation | [Unfamiliar operator task, completion time, errors, dry enclosure inspection and any spill protection test] |
+| Rights | [Owner approval and scope for designs, code, study data and photographs] |
 
-### Remaining experimental work
+## Photographs
 
-- Characterise dark leakage, saturation, source stability, repeatability and cuvette reinsertion.
-- Prepare known juice dilutions with independent preparations and repeat readings. Juice classification and concentration in water are minimum targets. Freshness is optional.
-- Benchmark matched samples against Lorenzo's laboratory spectrophotometer.
-- Fit simple classifier/regression models and evaluate held-out preparations. Report classification accuracy/confusion matrix and concentration error/calibration curve.
-- Compare illumination modes on matched samples if time permits; use separate references.
-- Quantify uncertainty, scattering, stray light and finite bandwidth; prioritise improvements based on results.
-- Show predicted type and concentration in the PC interface after validation, or document demonstrated limitations if predictions fall short.
+Replace each labelled block with its Markdown image and caption. Use the same file names and letter case on GitHub. Include a ruler where dimensions matter.
 
-| Assessment | Weight | Evidence |
-| --- | ---: | --- |
-| Scientific principles | 15% | Equations, absorption/scattering, filter bandwidth, primary literature |
-| Design justification | 25% | Labelled design, cost, quantitative choices, camera/grating comparison |
-| Evaluation | 30% | Controls, reference comparison, repeatability, uncertainty, prediction metrics |
-| Presentation | 10% | Figures, units, citations, concise report |
-| Documentation | 20% | Replicable build, setup, calibration, operation and licences |
+- **Photo 1** in [README](../README.md) shows the finished instrument.
+- **Photo 2** in [A3](manual.md#a3-mechanical-assembly) shows the LED restraint and sensor alignment.
+- **Photo 3** in [A4](manual.md#a4-electrical-assembly) shows the wired breadboard.
+- **Photo 4** in [A7](manual.md#a7-quick-guide-for-the-operator) shows the filled cell and its orientation.
 
-The rubric rewards rigorous evaluation even when the device falls short. Finish the report, append full documentation, link a timestamped release/commit, confirm markers can access the repository, and submit on Moodle.
+## Before submission
+
+1. Confirm the unpriced lines, as-built dimensions and proposed licence scope. Keep the repository private until release is authorised.
+2. After the last edit, open the final commit on GitHub. Copy the full revision URL into the report appendix and check marker access. Use the commit date and full SHA, as the main branch can change.
+3. Include the complete [manual](manual.md), supplier details, figures, licence notices and [replay commands](reproduce.md) in the report appendix. Replace the earlier 4 December link for the current build. Check figures and links in the exported PDF.
+4. Check the 2,000-word limit excluding appendices. Submit the report with appendix on Moodle by **16 December 2026 at 16:00 UK time**.

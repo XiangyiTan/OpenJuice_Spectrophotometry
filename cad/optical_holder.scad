@@ -47,14 +47,14 @@ module holder() {
 
 // Print upright on the flange. Feed the LED lens first from the flange side.
 // The retaining lip faces the cuvette; leads exit at the rear.
-module insert(lens_d, exit_d=aperture_d) {
+module insert(lens_d, exit_d=aperture_d, body_d=insert_d) {
     flange_t = 2;
     length = socket_depth + flange_t;
     lens_length = lens_d == 10 ? 13 : 8; // white package length is provisional
     difference() {
         union() {
             cylinder(d=19,h=flange_t);
-            cylinder(d=insert_d,h=length);
+            cylinder(d=body_d,h=length);
         }
         // Relief for the wider moulded base; shoulder locates the LED flange.
         translate([0,0,-eps]) cylinder(d=lens_d+2.5,h=length-1-lens_length+eps);

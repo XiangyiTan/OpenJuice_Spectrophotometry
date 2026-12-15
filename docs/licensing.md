@@ -10,7 +10,7 @@ OpenJuice is currently private. The following licence package is prepared for au
 | Firmware and desktop dashboard | MIT | [Licence](../LICENSES/MIT.txt) |
 | Original documentation and drawings | CERN-OHL-P-2.0 for hardware documentation; MIT for software documentation | As above |
 
-Once approved, identify the applicable licence in source and documentation headers, preserve copyright and licence notices in redistributions, and supply the source location for hardware when applicable. Both licences include warranty disclaimers; review the actual texts before redistribution. Experimental data and photographs require separate release decisions.
+Once approved, identify the applicable licence in source and documentation headers, preserve copyright and licence notices in redistributions, and supply the source location for hardware when applicable. Both licences include warranty disclaimers; review the actual texts before redistribution. Study scripts, experimental data and photographs require separate release decisions.
 
 ## Third-party notices
 
@@ -25,7 +25,8 @@ The project uses external libraries as dependencies; their original licences rem
 | [pySerial](https://github.com/pyserial/pyserial) | Serial transport |
 | [Matplotlib](https://github.com/matplotlib/matplotlib) | Plotting |
 | [NumPy](https://github.com/numpy/numpy) | Numerical operations |
+| [pandas](https://github.com/pandas-dev/pandas), [SciPy](https://github.com/scipy/scipy), [scikit-learn](https://github.com/scikit-learn/scikit-learn), [joblib](https://github.com/joblib/joblib) | Tables, numerical models and persistence |
 
 [IO Rodeo Open Colorimeter](https://github.com/iorodeo/open_colorimeter) is a design reference; no upstream ownership is asserted. Manufacturer datasheets and linked documentation are not relicensed by OpenJuice. Retain upstream notices for any subsequently incorporated material.
 
-Before submission: confirm the intended licences, add active licence notices after approval, identify bundled third-party material if any, and verify marker access to the private timestamped repository.
+Before submission, confirm the intended licences, add active licence notices after approval, identify bundled third-party material if any, and verify marker access to the private timestamped repository.

@@ -1,28 +1,14 @@
-# Quick-start: measuring a sample
+# Quick guide for the operator
 
-This guide assumes an assembled and checked instrument. For first use or a new measurement session, follow the [calibration protocol](calibration.md).
+**Use only on a water-checked instrument.** Blackcurrant, orange and pineapple are supported from 10 to 100% stock by volume. A result of 30% means 30 mL of stock per 100 mL of final mixture. If the instrument waits indefinitely, remove the cell, check the cover and ask the technician to check water again. Never pour liquid into the holder.
 
-1. Place OpenJuice on a level, dry bench. Plug its USB data cable into the computer.
-2. [Start the dashboard](../dashboard/README.md), select the device's COM port and press Connect. If fitted, the OLED should show a status screen.
-3. Press New CSV and choose a filename. Select White or Sequential RGB according to the installed LED. Do not change gain after calibration.
-4. Fill the clean cuvette with water outside the enclosure, cap it, wipe the optical faces and insert it using its orientation mark. Close the cover.
-5. Stop Live if running, enter a unique reference ID and press Set water blank. Wait for completion. Select Transmittance or Absorbance.
-6. Remove the cuvette, replace the water with the sample (or use a matched clean cuvette), fill to the same height, cap, wipe and insert in the same orientation.
-7. Enter the sample identifier and press Capture. Wait until the scan finishes. In RGB mode all three colours are measured automatically; do not open the lid mid-scan.
-8. Check the chart for unexpected missing bands, SAT or LOW warnings. See [troubleshooting](troubleshooting.md) before repeating a failed scan.
-9. Repeat for subsequent samples, with a new ID per preparation. Follow the periodic water checks in the calibration protocol. Live is useful for observation; use Capture for controlled measurements.
-10. Stop acquisition, retain the CSV and sample manifest, close the application, disconnect USB and remove the cuvette. Clean and dry the cuvette outside the instrument.
+> **Photo 4 pending** — Capped cell showing the fill line and orientation mark beside the holder. Suggested file `docs/photos/04-operation.jpg`.
 
-## Understanding the screen
+1. Put the instrument on a dry, level bench. Plug it into the computer and open OpenJuice. Check **Connect**. Start **New CSV**, keep the settings supplied by the engineer and stop **Live**.
+2. Fill the clear cell to its line with the supplied pure water away from the instrument. Fit its cap and wipe it dry. Insert it with the mark facing the same way each time. Fit the small light cover. Choose five **Water scans** and press **Set water blank**. Wait for completion.
+3. For an immediate estimate, select **Auto detect**. Remove the small cover and cell. Wait for **Empty detected**. Fit a dry, capped sample cell and replace the cover. Keep still through the three-second settling period and three scans until the sound. Read the juice name and estimated percentage on the computer or display. Only use the three calibrated juices. The reading gives no information about freshness or fitness to drink.
+4. For a known test, enter the true juice, percentage and preparation ID. Choose **Store result**, including for a wrong prediction. For an unknown, record the display separately and use **Discard** to avoid inventing a true label. Stored tests appear under **Results** and in `openjuice_data/detection_results`. Wait for the empty prompt between samples.
+5. To save raw measurements for the report model, stop detection and allow the current exposure to finish. Enter the sample ID, then press **Repeat 10**. Keep the cell still until the sound. **Capture** saves one scan. Automatic estimates use a separate history and do not populate this file. Give the raw CSV to the analyst for A6.
+6. Press **Stop**, disconnect, unplug USB and remove the cell. Clean the cell away from the instrument. Keep liquids out of the enclosure. It has no verified liquid seal.
 
-| Display | Meaning |
-| --- | --- |
-| Raw counts | Detector readings before background subtraction |
-| Dark corrected | Detector signal after subtraction |
-| Transmittance | Fraction of water-reference light transmitted |
-| Absorbance | Negative logarithm of transmittance |
-| SAT / LOW | Signal clipped / too weak for reliable calibrated values |
-
-The OLED retains the last completed frame while a new scan is acquired. The PC chart joins discrete sensor bands as a visual guide. The current firmware does not identify a juice or report a validated concentration.
-
-**Liquid precautions:** never pour into the enclosure, force a cuvette into the holder or operate wet electronics. Disconnect USB immediately if liquid enters the enclosure; dry and inspect before reconnecting.
+[Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)

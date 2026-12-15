@@ -1,22 +1,26 @@
-# Assembly
+# Mechanical assembly
 
-Tools: 3D printer with opaque PLA, slicer, callipers, screwdriver, breadboard, wire, DMM, soldering iron and heat-shrink for lead repairs, USB data cable.
+![Exploded assembly](../cad/OpenJuice_Exploded.png)
 
-![Enclosure assembly layout](../cad/enclosure_layout.png)
+> **Photo 2 pending** — LED restraint and sensor alignment with a millimetre scale. Suggested file `docs/photos/02-assembly.jpg`.
 
-1. Consult [dimensions and tools](../cad/README.md) and print the parts from the [print pack](../cad/enclosure_print_pack.zip). Test the cuvette fit and screw pilot coupons before a reprint. Remove burrs and check free insertion and cap seating.
-2. Disconnect USB. Wire the breadboard following [wiring](wiring.md), insulate any exposed or unused leads, then power briefly and verify approximately 3.3 V and I²C addresses (0x39 sensor, 0x3C/0x3D if OLED fitted). Disconnect USB again before mounting.
-3. Fasten the optics module to the base using four countersunk screws. Fit the AS7343 on its standoffs, facing the cuvette, with the funnel seated evenly. Avoid obstructing the optical aperture.
-4. Put the LED in the matching cartridge, seat its flange and secure leads. The source and detector should face each other through the sample.
-5. Fit the breadboard in its guides and check USB access.
-6. If using an OLED, fasten it behind the lid window; otherwise cover the aperture with opaque material. Route wires away from the cuvette and close the lid. Use the [screw schedule](../cad/PLA_assembly.md).
-7. Power on and [install the software](../dashboard/README.md). Select each installed source individually and check the correct LED colour, OLED status (if fitted) and PC acquisition. With the lid closed, verify repeatable dark readings under varying room lighting using the [calibration procedure](calibration.md).
-8. Fill and cap the cuvette outside the case, wipe dry, insert it and close the cover. Keep liquid away from electronics; the printed base is not verified leakproof. Disconnect USB if a spill occurs.
+Leave USB disconnected. Use the joints in Table A2. Tighten by hand until each part just seats. Avoid loading the OLED glass.
 
-Actual photographs to add: wired open enclosure, optical alignment close-up, completed instrument. Record fasteners, print settings and fitted resistor values.
+**Table A2. PLA joint schedule. All dimensions in mm. Length includes the countersunk head and excludes pan heads.**
 
-![Sensor mounting detail](../cad/enclosure_sensor_detail.png)
+| Joint | Qty | Screw diameter × length | Head and direction | Pilot diameter × depth |
+|---|---:|---|---|---|
+| Sensor | 4 | 2.5 × 6 | Pan, from rear of board | 2.20 × 9 |
+| Optics | 4 | 3 × 8 | 90° countersunk, head ≤6.4 wide, from below | 2.64 × 7 |
+| Display | 4 | 2 × 5 | Pan, from inside lid | 1.76 × 4.6 |
+| Lid | 4 | 3 × 10 | Pan, from above | 2.64 × 10 |
 
-![Optical path section](../cad/enclosure_path_section.png)
+Figure 1 labels the sensor screws 2.5 × 5 mm. Table A2 follows the assembly CAD and PLA schedule. A 1.6 mm board leaves 4.4 mm engagement with the 6 mm screw and 3.4 mm with the illustrated screw. Verify the fitted length before tightening.
 
-Do not proceed to calibration if the cuvette is loose, the cap cannot close, the LED is misaligned or a cable obstructs the beam. Record and correct the fault first.
+1. Face the AS7343 towards the cuvette. Keep its Qwiic sockets either side of the receiver. Seat the board flush on all four posts and the tunnel rim. Connect the cable and shield the power indicator without covering the detector.
+2. Orient the 103 × 123 mm base with USB at left and the breadboard nearest you. Fit the sensor towards USB and the inlet at right. Seat the countersunk heads flush. Check that the pocket centre lies 43 mm from the left and 25 mm from the rear edge.
+3. For a repeatable starting geometry, restrain the LEDs externally with an insulating clamp. Aim both into the inlet parallel to the bore. The assembly model puts the RGB centre 3.25 mm below the axis and white 5.75 mm above, with both flange bases 11 mm from the inlet face. Record the actual offsets, immobilise the leads and block ambient light around the pair. These settings require verification with water and a known dilution.
+4. Seat the board in its guides with the Nano USB socket facing the 18 × 12 mm opening. Fit the display behind the lid window or blank the window with opaque material. Complete A4 and the initial checks in A5 before closing.
+5. Keep wires clear of the optical path, screws and pocket. Fit the lid and check the 19.8 mm locating lip of the small opaque cover in the 20.6 mm opening. Check that insertion leaves the cuvette upright and the cover seated.
+
+[Full manual and numbered sections A1–A9](../docs/manual.md) · [Project home](../README.md)
